@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import bcrypt from "bcryptjs"
+import { ensureSchemaOnce } from "@/lib/merchant-db"
 
 // GET - Fetch single subscriber with their shipments
 export async function GET(
@@ -108,6 +109,10 @@ export async function PUT(
     const body = await request.json()
     const { password, full_name, phone, company_name, is_active } = body
     
+    // لا نمسح الهاتف/الشركة إذا لم يُرسلا (مثلاً عند تفعيل/تعطيل الحساب فقط)
+    const hasPhone = Object.prototype.hasOwnProperty.call(body, "phone")
+    const hasCompany = Object.prototype.hasOwnProperty.call(body, "company_name")
+    
     // If password provided, hash it
     let updateQuery
     if (password && password.trim() !== '') {
@@ -116,8 +121,8 @@ export async function PUT(
         UPDATE subscribers 
         SET 
           full_name = COALESCE(${full_name}, full_name),
-          phone = ${phone || null},
-          company_name = ${company_name || null},
+          phone = CASE WHEN ${hasPhone} THEN ${phone || null} ELSE phone END,
+          company_name = CASE WHEN ${hasCompany} THEN ${company_name || null} ELSE company_name END,
           is_active = COALESCE(${is_active}, is_active),
           password_hash = ${password_hash},
           updated_at = CURRENT_TIMESTAMP
@@ -129,8 +134,8 @@ export async function PUT(
         UPDATE subscribers 
         SET 
           full_name = COALESCE(${full_name}, full_name),
-          phone = ${phone || null},
-          company_name = ${company_name || null},
+          phone = CASE WHEN ${hasPhone} THEN ${phone || null} ELSE phone END,
+          company_name = CASE WHEN ${hasCompany} THEN ${company_name || null} ELSE company_name END,
           is_active = COALESCE(${is_active}, is_active),
           updated_at = CURRENT_TIMESTAMP
         WHERE id = ${id}
@@ -142,6 +147,13 @@ export async function PUT(
     
     if (result.length === 0) {
       return NextResponse.json({ error: "المشترك غير موجود" }, { status: 404 })
+    }
+    
+    // ربط التاجر بمستودع (يُحدَّث فقط إذا أُرسل الحقل، حتى لا يُمسح عند تفعيل/تعطيل الحساب)
+    if (Object.prototype.hasOwnProperty.call(body, "warehouse_name")) {
+      await ensureSchemaOnce()
+      const wn = typeof body.warehouse_name === "string" && body.warehouse_name.trim() ? body.warehouse_name.trim() : null
+      await sql`UPDATE subscribers SET warehouse_name = ${wn} WHERE id = ${id}`
     }
     
     return NextResponse.json({ subscriber: result[0] })

@@ -36,7 +36,7 @@ export default function SubscriberLoginPage() {
         // Store subscriber info in session
         sessionStorage.setItem('subscriber_id', data.subscriber.id.toString())
         sessionStorage.setItem('subscriber_name', data.subscriber.full_name)
-        router.push(`/subscriber/${data.subscriber.id}`)
+        router.push("/merchant")
       } else {
         setError(data.error || 'فشل تسجيل الدخول')
       }
@@ -61,8 +61,8 @@ export default function SubscriberLoginPage() {
             <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
               <Image src="/images/logo.jpg" alt="شعار الريان" width={60} height={60} className="rounded-xl" />
             </div>
-            <CardTitle className="text-2xl">تسجيل دخول المشترك</CardTitle>
-            <p className="text-muted-foreground">أدخل بياناتك لمتابعة شحناتك</p>
+            <CardTitle className="text-2xl">دخول التجار</CardTitle>
+            <p className="text-muted-foreground">أدخل بياناتك لمتابعة شحناتك ومستودعك</p>
           </CardHeader>
           
           <CardContent className="pt-6">

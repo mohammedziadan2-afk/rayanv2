@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search } from "lucide-react"
+import { Search, Store } from "lucide-react"
 
 const links = [
   { href: "/", label: "الرئيسية", key: "home" },
@@ -10,6 +10,7 @@ const links = [
   { href: "/#services", label: "خدماتنا", key: "services" },
   { href: "/#why", label: "لماذا نحن", key: "why" },
   { href: "/#contact", label: "تواصل معنا", key: "contact" },
+  { href: "/subscriber-login", label: "دخول تجار", key: "merchants" },
 ]
 
 export function SiteNav({ active }: { active: "home" | "tracking" }) {
@@ -35,6 +36,10 @@ export function SiteNav({ active }: { active: "home" | "tracking" }) {
         </nav>
         <Link className="btn btn-ghost" href="/customers">
           بوابة العملاء
+        </Link>
+        <Link className="btn btn-ghost" href="/subscriber-login">
+          <Store className="i" />
+          دخول تجار
         </Link>
         <Link className="btn btn-gold" href="/track-shipment">
           <Search className="i" />

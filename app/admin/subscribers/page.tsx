@@ -38,6 +38,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { getGroupedWarehouses } from "@/app/actions/warehouse"
 
 interface Subscriber {
   id: number
@@ -45,6 +46,7 @@ interface Subscriber {
   full_name: string
   phone: string | null
   company_name: string | null
+  warehouse_name?: string | null
   is_active: boolean
   created_at: string
   shipments_count?: number
@@ -65,11 +67,16 @@ export default function SubscribersPage() {
     full_name: "",
     phone: "",
     company_name: "",
+    warehouse_name: "",
     is_active: true
   })
+  const [warehouseNames, setWarehouseNames] = useState<string[]>([])
 
   useEffect(() => {
     fetchSubscribers()
+    getGroupedWarehouses().then((r) => {
+      if (r.success) setWarehouseNames((r.data as any[]).map((w) => String(w.warehouse_name)))
+    })
   }, [])
 
   const fetchSubscribers = async () => {
@@ -180,6 +187,7 @@ export default function SubscribersPage() {
       full_name: "",
       phone: "",
       company_name: "",
+      warehouse_name: "",
       is_active: true
     })
     setEditingSubscriber(null)
@@ -193,6 +201,7 @@ export default function SubscribersPage() {
       full_name: subscriber.full_name,
       phone: subscriber.phone || "",
       company_name: subscriber.company_name || "",
+      warehouse_name: subscriber.warehouse_name || "",
       is_active: subscriber.is_active
     })
     setDialogOpen(true)
@@ -389,6 +398,27 @@ export default function SubscribersPage() {
                       />
                     </div>
                     
+                    <div className="space-y-2">
+                      <Label htmlFor="warehouse_name">المستودع المرتبط بهذا الحساب</Label>
+                      <select
+                        id="warehouse_name"
+                        value={formData.warehouse_name}
+                        onChange={(e) => setFormData({...formData, warehouse_name: e.target.value})}
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      >
+                        <option value="">بدون مستودع</option>
+                        {formData.warehouse_name && !warehouseNames.includes(formData.warehouse_name) && (
+                          <option value={formData.warehouse_name}>{formData.warehouse_name}</option>
+                        )}
+                        {warehouseNames.map((n) => (
+                          <option key={n} value={n}>{n}</option>
+                        ))}
+                      </select>
+                      <p className="text-xs text-muted-foreground">
+                        التاجر سيرى أصناف هذا المستودع ويسجّل ما استلمه، وتبقى الكمية كما هي حتى تعتمد الإدارة.
+                      </p>
+                    </div>
+                    
                     <div className="flex items-center justify-between">
                       <Label htmlFor="is_active">الحساب فعال</Label>
                       <Switch
@@ -443,6 +473,7 @@ export default function SubscribersPage() {
                           <TableHead className="text-right">اسم المستخدم</TableHead>
                           <TableHead className="text-right">الهاتف</TableHead>
                           <TableHead className="text-right">الشركة</TableHead>
+                          <TableHead className="text-right">المستودع</TableHead>
                           <TableHead className="text-right">الشحنات</TableHead>
                           <TableHead className="text-right">الحالة</TableHead>
                           <TableHead className="text-right">الإجراءات</TableHead>
@@ -478,6 +509,7 @@ export default function SubscribersPage() {
                                 </span>
                               ) : '-'}
                             </TableCell>
+                            <TableCell>{subscriber.warehouse_name || '-'}</TableCell>
                             <TableCell>
                               <span className="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-sm">
                                 {subscriber.shipments_count || 0}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sql } from "@/lib/db"
+import { getCurrentMerchant } from "@/lib/merchant-auth"
 
 export async function GET(
   request: NextRequest,
@@ -7,6 +8,12 @@ export async function GET(
 ) {
   try {
     const { id } = await params
+
+    // يُسمح فقط لصاحب الحساب المسجّل دخوله بقراءة بياناته
+    const me = await getCurrentMerchant()
+    if (!me || String(me.id) !== String(id)) {
+      return NextResponse.json({ error: "غير مصرّح. سجّل الدخول من جديد." }, { status: 401 })
+    }
 
     const payments = await sql`
       SELECT 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import bcrypt from "bcryptjs"
+import { ensureSchemaOnce } from "@/lib/merchant-db"
 
 // Helper function to ensure tables exist
 async function ensureTablesExist() {
@@ -34,6 +35,7 @@ export async function GET() {
   try {
     // Ensure tables exist
     await ensureTablesExist()
+    await ensureSchemaOnce()
     
     const subscribers = await sql`
       SELECT 
@@ -42,6 +44,7 @@ export async function GET() {
         s.full_name,
         s.phone,
         s.company_name,
+        s.warehouse_name,
         s.is_active,
         s.created_at,
         COUNT(ss.shipment_id) as shipments_count
@@ -62,7 +65,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { username, password, full_name, phone, company_name, is_active } = body
+    const { username, password, full_name, phone, company_name, is_active, warehouse_name } = body
     
     if (!username || !password || !full_name) {
       return NextResponse.json(
@@ -86,11 +89,13 @@ export async function POST(request: Request) {
     // Hash password
     const password_hash = await bcrypt.hash(password, 10)
     
+    await ensureSchemaOnce()
+    
     // Insert subscriber
     const result = await sql`
-      INSERT INTO subscribers (username, password_hash, full_name, phone, company_name, is_active)
-      VALUES (${username}, ${password_hash}, ${full_name}, ${phone || null}, ${company_name || null}, ${is_active ?? true})
-      RETURNING id, username, full_name, phone, company_name, is_active, created_at
+      INSERT INTO subscribers (username, password_hash, full_name, phone, company_name, is_active, warehouse_name)
+      VALUES (${username}, ${password_hash}, ${full_name}, ${phone || null}, ${company_name || null}, ${is_active ?? true}, ${warehouse_name || null})
+      RETURNING id, username, full_name, phone, company_name, warehouse_name, is_active, created_at
     `
     
     return NextResponse.json({ subscriber: result[0] })

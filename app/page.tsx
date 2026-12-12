@@ -18,6 +18,7 @@ import {
   ShoppingBag,
   Sparkles,
   Star,
+  Store,
   Truck,
   Users,
 } from "lucide-react"
@@ -134,6 +135,13 @@ export default function LandingPage() {
                   }
                 />
               </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}>
+              <Link href="/subscriber-login" className="btn btn-ghost">
+                <Store className="i" />
+                دخول تجار
+              </Link>
             </div>
           </div>
         </section>

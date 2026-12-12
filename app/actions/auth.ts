@@ -6,6 +6,7 @@ import { validatePassword } from "@/lib/password-policy"
 import { sanitizeString } from "@/lib/input-sanitizer"
 import { validateCSRFTokenFromRequest } from "@/lib/csrf-server"
 import { logAudit } from "@/lib/audit-logger"
+import { startAdminSession } from "@/lib/merchant-auth"
 
 export interface User {
   id: string
@@ -216,6 +217,13 @@ export async function loginUser(username: string, password: string, csrfToken?: 
 
   recordLoginAttempt(sanitizedUsername, true)
   await logSecurityEvent("login_success", sanitizedUsername, true)
+
+  // كوكي موقّع من الخادم يثبت أن المستخدم موظف، ويُستخدم لاعتماد استلامات التجار
+  try {
+    await startAdminSession(data.id, data.role)
+  } catch (e) {
+    console.error("[auth] could not start admin session cookie", e)
+  }
 
   return data as User
 }

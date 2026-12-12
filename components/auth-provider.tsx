@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       pathname.startsWith("/track-request") ||
       pathname.startsWith("/shipment") ||
       pathname.startsWith("/driver-view") ||
-      pathname.startsWith("/subscriber")
+      pathname.startsWith("/subscriber") || pathname === "/merchant"
 
     // Don't load users on public pages unless forced
     if (isPublicPage && !forceLoad) {
@@ -199,7 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       pathname.startsWith("/track-request") ||
       pathname.startsWith("/shipment") ||
       pathname.startsWith("/driver-view") ||
-      pathname.startsWith("/subscriber")
+      pathname.startsWith("/subscriber") || pathname === "/merchant"
 
     if (isPublicPage) return
 
@@ -319,7 +319,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       pathname.startsWith("/track-request") ||
       pathname.startsWith("/shipment") ||
       pathname.startsWith("/driver-view") ||
-      pathname.startsWith("/subscriber"))
+      pathname.startsWith("/subscriber") || pathname === "/merchant")
   ) {
     return (
       <AuthContext.Provider

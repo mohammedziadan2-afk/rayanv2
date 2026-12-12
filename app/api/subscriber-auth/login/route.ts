@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
 import bcrypt from "bcryptjs"
 import { sanitizeString } from "@/lib/input-sanitizer"
+import { startMerchantSession } from "@/lib/merchant-auth"
 import { checkRateLimit, AUTH_RATE_LIMIT, getRateLimitHeaders } from "@/lib/rate-limiter-api"
 
 export async function POST(request: Request) {
@@ -78,6 +79,9 @@ export async function POST(request: Request) {
       )
     }
     
+    // جلسة موقّعة من الخادم (كوكي httpOnly)
+    await startMerchantSession(subscriber.id)
+
     // Return subscriber info (without password)
     return NextResponse.json({
       success: true,

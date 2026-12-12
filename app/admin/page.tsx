@@ -26,6 +26,7 @@ import {
   Globe,
   Coins,
   ArrowRight,
+  ClipboardCheck,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState, useEffect } from "react"
@@ -34,6 +35,7 @@ import { getUnreadRequestsCount } from "@/app/actions/shipping-requests"
 import { getPendingShipmentsCount } from "@/app/actions/shipments"
 import { AdminFooter } from "@/components/admin-footer"
 import { getPendingDriverTasksCount } from "@/app/actions/drivers"
+import { getPendingReceiptsCount } from "@/app/actions/warehouse-receipts"
 import { LatestSessionsButton } from "@/components/latest-sessions-button"
 
 export default function AdminPage() {
@@ -41,6 +43,7 @@ export default function AdminPage() {
   const [unreadRequestsCount, setUnreadRequestsCount] = useState(0)
   const [pendingShipmentsCount, setPendingShipmentsCount] = useState(0)
   const [pendingDriverTasks, setPendingDriverTasks] = useState(0)
+  const [pendingReceipts, setPendingReceipts] = useState(0)
 
   useEffect(() => {
     const loadCounts = async () => {
@@ -57,6 +60,8 @@ export default function AdminPage() {
 
       const driverTasksCount = await getPendingDriverTasksCount()
       setPendingDriverTasks(driverTasksCount)
+
+      setPendingReceipts(await getPendingReceiptsCount())
     }
     loadCounts()
 
@@ -342,6 +347,31 @@ export default function AdminPage() {
                   </div>
                 </div>
                 <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
+              </div>
+            </div>
+          </Link>
+
+          {/* Merchant warehouse receipts awaiting approval */}
+          <Link href="/admin/warehouse-receipts" className="block">
+            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#14698C] to-[#0B4A66] hover:from-[#1a7aa1] hover:to-[#0f5878] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <div className="flex items-center justify-between text-white">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 bg-white/20 rounded-xl">
+                    <ClipboardCheck className="w-6 h-6 sm:w-8 sm:h-8" />
+                  </div>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold">استلامات التجار</h3>
+                    <p className="text-xs sm:text-sm text-white/80">مراجعة واعتماد ما استلمه التجار من المستودع</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  {pendingReceipts > 0 && (
+                    <span className="min-w-6 h-6 px-2 rounded-full bg-amber-400 text-black text-sm font-bold grid place-items-center">
+                      {pendingReceipts}
+                    </span>
+                  )}
+                  <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-white/80" />
+                </div>
               </div>
             </div>
           </Link>

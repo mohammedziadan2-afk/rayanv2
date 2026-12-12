@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { sql } from "@/lib/db"
+import { getCurrentMerchant } from "@/lib/merchant-auth"
 
 // GET - Fetch shipments for subscriber (read-only)
 export async function GET(
@@ -8,6 +9,12 @@ export async function GET(
 ) {
   try {
     const { id } = await params
+
+    // يُسمح فقط لصاحب الحساب المسجّل دخوله بقراءة بياناته
+    const me = await getCurrentMerchant()
+    if (!me || String(me.id) !== String(id)) {
+      return NextResponse.json({ error: "غير مصرّح. سجّل الدخول من جديد." }, { status: 401 })
+    }
     
     // Verify subscriber exists and is active
     const subscribers = await sql`
