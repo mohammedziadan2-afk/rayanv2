@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 import {
   ArrowLeft,
@@ -68,6 +69,8 @@ const photos = [
 ]
 
 export default function LandingPage() {
+  const router = useRouter()
+  const [trackNo, setTrackNo] = useState("")
   const [isPhoneDialogOpen, setIsPhoneDialogOpen] = useState(false)
   const [selectedPhone, setSelectedPhone] = useState<{ number: string; whatsapp: string } | null>(null)
 
@@ -81,7 +84,7 @@ export default function LandingPage() {
       <SiteNav active="home" />
 
       <main>
-        {/* الشعار ثم نص المؤسسة ثم الأزرار الأربعة الرئيسية */}
+        {/* الواجهة: الشعار، اسم المؤسسة، بحث التتبع، ثم الاختصارات */}
         <section className="h-hero">
           <div className="h-in">
             <div className="h-logo">
@@ -93,17 +96,35 @@ export default function LandingPage() {
               <span className="gold">للشحن والتوصيل</span>
             </h1>
             <p className="h-lead">خدمة توصيل الطرود والشحنات من فلسطين إلى الأردن بأسعار منافسة وسرعة عالية</p>
-            <p className="h-lead2">نوفر خدمات شحن موثوقة وآمنة لجميع المدن الأردنية مع تتبع مباشر للشحنات</p>
+
+            <form
+              className="h-search"
+              onSubmit={(e) => {
+                e.preventDefault()
+                const n = trackNo.trim()
+                router.push(n ? `/track-shipment?n=${encodeURIComponent(n)}` : "/track-shipment")
+              }}
+            >
+              <Search className="i" />
+              <input
+                id="home-track"
+                value={trackNo}
+                onChange={(e) => setTrackNo(e.target.value)}
+                placeholder="رقم الشحنة"
+                inputMode="text"
+                autoComplete="off"
+              />
+              <button type="submit">تتبع</button>
+            </form>
+
+            <div className="h-trust">
+              <span><ShieldCheck className="i" /> تغليف آمن</span>
+              <span><Clock className="i" /> تتبع مباشر</span>
+              <span><Truck className="i" /> توصيل سريع</span>
+              <span><Headset className="i" /> دعم متواصل</span>
+            </div>
 
             <div className="h-acts">
-              <Link href="/track-shipment" className="h-act h-pri">
-                <div className="h-ic"><Search className="i" /></div>
-                <div>
-                  <b>تتبع شحنتك</b>
-                  <small>أدخل رقم الشحنة واعرف أين وصلت</small>
-                </div>
-                <ArrowLeft className="i h-go" />
-              </Link>
               <Link href="/subscriber-login" className="h-act">
                 <div className="h-ic"><Users className="i" /></div>
                 <div>
@@ -135,16 +156,28 @@ export default function LandingPage() {
                   }
                 />
               </div>
-            </div>
-
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}>
-              <Link href="/subscriber-login" className="btn btn-ghost">
-                <Store className="i" />
-                دخول تجار
+              <Link href="/subscriber-login" className="h-act">
+                <div className="h-ic"><Store className="i" /></div>
+                <div>
+                  <b>دخول تجار</b>
+                  <small>مستودعك وشحناتك في مكان واحد</small>
+                </div>
+                <ArrowLeft className="i h-go" />
               </Link>
             </div>
           </div>
         </section>
+
+        {/* شريط الخدمات */}
+        <div className="iv-marquee" aria-hidden="true">
+          <div>
+            {Array.from({ length: 2 }).map((_, k) => (
+              <span key={k}>
+                شحن الطرود <b>◆</b> توصيل سريع داخل الأردن <b>◆</b> نقل الزيت والبضائع التجارية <b>◆</b> تغليف آمن <b>◆</b> تتبع مباشر للشحنات <b>◆</b> خدمة التجار <b>◆</b>{" "}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* الخريطة التفاعلية */}
         <section className="h-mapsec">

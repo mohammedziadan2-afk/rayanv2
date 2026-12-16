@@ -14,8 +14,7 @@ export function BrandLockup({ size = 104, compact = false }: { size?: number; co
       />
       <div className="leading-tight">
         <div
-          className={`font-bold text-[#0b2540] ${compact ? "text-lg" : "text-2xl"}`}
-          style={{ fontFamily: "var(--font-amiri), var(--font-cairo), serif" }}
+          className={`font-extrabold text-[#0b2540] ${compact ? "text-lg" : "text-2xl"}`}
         >
           مؤسسة الريان واريان
         </div>
