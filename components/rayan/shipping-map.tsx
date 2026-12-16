@@ -70,7 +70,7 @@ export function ShippingMap() {
 
         <div className="h-grp">
           <h4>
-            <i style={{ background: "#E3B95A" }} />
+            <i style={{ background: "#b98a2b" }} />
             مدن فلسطين
           </h4>
           <div className="h-chips">
@@ -83,7 +83,7 @@ export function ShippingMap() {
         </div>
         <div className="h-grp">
           <h4>
-            <i style={{ background: "#7FE3F2" }} />
+            <i style={{ background: "#0a7d41" }} />
             مدن الأردن
           </h4>
           <div className="h-chips">
@@ -121,8 +121,8 @@ export function ShippingMap() {
         <svg viewBox={`0 0 ${SHIPPING_MAP.width} ${SHIPPING_MAP.height}`} role="group" aria-label="خريطة تفاعلية للأردن وفلسطين">
           <defs>
             <linearGradient id="h-rg" x1="0" x2="1">
-              <stop offset="0" stopColor="#E3B95A" />
-              <stop offset="1" stopColor="#7FE3F2" />
+              <stop offset="0" stopColor="#b98a2b" />
+              <stop offset="1" stopColor="#0a7d41" />
             </linearGradient>
             <linearGradient id="h-fj" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="rgba(20,105,140,.38)" />
@@ -167,7 +167,7 @@ export function ShippingMap() {
           <g>
             <title>المعبر</title>
             <circle className="h-hring" cx={HUB.x} cy={HUB.y} r={9} />
-            <circle cx={HUB.x} cy={HUB.y} r={5} fill="#0C1A2A" stroke="#E3B95A" strokeWidth={2.2} />
+            <circle cx={HUB.x} cy={HUB.y} r={5} fill="#fffdf8" stroke="#b98a2b" strokeWidth={2.2} />
           </g>
 
           <g>
@@ -203,11 +203,11 @@ export function ShippingMap() {
           </g>
 
           <g key={`${pal}-${jor}-${dir}`} filter="url(#h-glow)">
-            <circle r={16} fill="#0C1A2A" stroke="#E3B95A" strokeWidth={2.3} />
+            <circle r={16} fill="#fffdf8" stroke="#b98a2b" strokeWidth={2.3} />
             <g
               transform="translate(-9 -9) scale(.75)"
               fill="none"
-              stroke="#F7DFA2"
+              stroke="#8a6410"
               strokeWidth={2.2}
               strokeLinecap="round"
               strokeLinejoin="round"

@@ -3,139 +3,54 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* نظام ألوان جميل وحيوي - v1.1 */
+
+
+/* ===== نظام الألوان «أبيض سكري» (Ivory) مع ألوان العلم ===== */
 :root {
-  /* خلفيات - تدرج خفيف من الأزرق الفاتح */
-  --background: oklch(0.98 0.01 220);
-  --foreground: oklch(0.2 0.02 240);
+  --cream: #faf6ec;
+  --paper: #fffdf8;
+  --ink: #1c1b1f;
+  --mut: #6b675e;
+  --line: #e8dfc9;
+  --red: #c8102e;
+  --grn: #0a7d41;
+  --gold: #b98a2b;
+  --shadow-soft: 0 18px 40px -24px #6b4e0f66;
 
-  /* البطاقات - أبيض نقي */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 240);
-
-  /* النوافذ المنبثقة */
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 240);
-
-  /* اللون الأساسي - أزرق حيوي جميل */
-  --primary: oklch(0.55 0.2 240);
-  --primary-foreground: oklch(0.99 0 0);
-
-  /* اللون الثانوي - بنفسجي فاتح */
-  --secondary: oklch(0.65 0.15 280);
-  --secondary-foreground: oklch(0.99 0 0);
-
-  /* الخافت - رمادي أزرق فاتح */
-  --muted: oklch(0.95 0.01 240);
-  --muted-foreground: oklch(0.5 0.02 240);
-
-  /* لون التمييز - برتقالي كهرماني دافئ */
-  --accent: oklch(0.65 0.18 40);
-  --accent-foreground: oklch(0.99 0 0);
-
-  /* التدمير - أحمر حيوي */
-  --destructive: oklch(0.55 0.25 25);
-  --destructive-foreground: oklch(0.99 0 0);
-
-  /* الحدود والإدخال */
-  --border: oklch(0.88 0.01 240);
-  --input: oklch(0.92 0.01 240);
-  --ring: oklch(0.55 0.2 240);
-
-  /* الرسوم البيانية - ألوان متنوعة وجميلة */
-  --chart-1: oklch(0.55 0.2 240);
-  --chart-2: oklch(0.65 0.18 40);
-  --chart-3: oklch(0.6 0.18 160);
-  --chart-4: oklch(0.65 0.15 280);
-  --chart-5: oklch(0.6 0.22 340);
-
-  --radius: 0.75rem;
-
-  /* الشريط الجانبي */
-  --sidebar: oklch(0.99 0 0);
-  --sidebar-foreground: oklch(0.2 0.02 240);
-  --sidebar-primary: oklch(0.55 0.2 240);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.01 240);
-  --sidebar-accent-foreground: oklch(0.2 0.02 240);
-  --sidebar-border: oklch(0.88 0.01 240);
-  --sidebar-ring: oklch(0.55 0.2 240);
-}
-
-.dark {
-  --background: oklch(0.15 0.02 240);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.18 0.02 240);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.18 0.02 240);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.6 0.2 240);
-  --primary-foreground: oklch(0.15 0.02 240);
-  --secondary: oklch(0.7 0.15 280);
-  --secondary-foreground: oklch(0.15 0.02 240);
-  --muted: oklch(0.22 0.02 240);
-  --muted-foreground: oklch(0.65 0.02 240);
-  --accent: oklch(0.7 0.18 40);
-  --accent-foreground: oklch(0.15 0.02 240);
-  --destructive: oklch(0.55 0.25 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.28 0.02 240);
-  --input: oklch(0.28 0.02 240);
-  --ring: oklch(0.6 0.2 240);
-  --chart-1: oklch(0.6 0.2 240);
-  --chart-2: oklch(0.7 0.18 40);
-  --chart-3: oklch(0.65 0.18 160);
-  --chart-4: oklch(0.7 0.15 280);
-  --chart-5: oklch(0.65 0.22 340);
-  --sidebar: oklch(0.18 0.02 240);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.6 0.2 240);
-  --sidebar-primary-foreground: oklch(0.15 0.02 240);
-  --sidebar-accent: oklch(0.22 0.02 240);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.28 0.02 240);
-  --sidebar-ring: oklch(0.6 0.2 240);
-}
-
-
-/* ===== الثيم الداكن الجديد (كحلي + ذهبي) للشاشة فقط =====
-   الطباعة وصفحات الفواتير (.paper) تبقى بالألوان الفاتحة أعلاه. */
-@media screen {
-  :root:not(:has(.paper)) {
-    color-scheme: dark;
-    --background: #050b14;
-    --foreground: #eaf1f6;
-    --card: #0c1a2a;
-    --card-foreground: #eaf1f6;
-    --popover: #0c1a2a;
-    --popover-foreground: #eaf1f6;
-    --primary: #e3b95a;
-    --primary-foreground: #2b1e03;
-    --secondary: #7c6cf0;
-    --secondary-foreground: #ffffff;
-    --muted: #11233a;
-    --muted-foreground: #8ea3b2;
-    --accent: #2ab3cc;
-    --accent-foreground: #021a20;
-    --destructive: #e5484d;
-    --destructive-foreground: #ffffff;
-    --border: rgba(255, 255, 255, 0.1);
-    --input: rgba(255, 255, 255, 0.14);
-    --ring: #e3b95a;
-    --chart-1: #e3b95a;
-    --chart-2: #3bd3ea;
-    --chart-3: #3ee08f;
-    --chart-4: #a78bfa;
-    --chart-5: #f472b6;
-    --sidebar: #08111d;
-    --sidebar-foreground: #eaf1f6;
-    --sidebar-primary: #e3b95a;
-    --sidebar-primary-foreground: #2b1e03;
-    --sidebar-accent: #17304a;
-    --sidebar-accent-foreground: #f7dfa2;
-    --sidebar-border: rgba(255, 255, 255, 0.1);
-    --sidebar-ring: #e3b95a;
-  }
+  color-scheme: light;
+  --background: #faf6ec;
+  --foreground: #1c1b1f;
+  --card: #fffdf8;
+  --card-foreground: #1c1b1f;
+  --popover: #fffdf8;
+  --popover-foreground: #1c1b1f;
+  --primary: #1c1b1f;
+  --primary-foreground: #ffffff;
+  --secondary: #0a7d41;
+  --secondary-foreground: #ffffff;
+  --muted: #f3ead4;
+  --muted-foreground: #6b675e;
+  --accent: #b98a2b;
+  --accent-foreground: #1c1b1f;
+  --destructive: #c8102e;
+  --destructive-foreground: #ffffff;
+  --border: #e8dfc9;
+  --input: #e8dfc9;
+  --ring: #b98a2b;
+  --chart-1: #b98a2b;
+  --chart-2: #0a7d41;
+  --chart-3: #c8102e;
+  --chart-4: #8b929c;
+  --chart-5: #a0622a;
+  --radius: 1rem;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #1c1b1f;
+  --sidebar-primary: #1c1b1f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3ead4;
+  --sidebar-accent-foreground: #1c1b1f;
+  --sidebar-border: #e8dfc9;
+  --sidebar-ring: #b98a2b;
 }
 
 @theme inline {

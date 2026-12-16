@@ -171,7 +171,7 @@ export default function MerchantPage() {
       <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <Link href="/" className="shrink-0">
-            <Image src="/images/logo.jpg" alt="شعار الريان" width={40} height={40} className="rounded-xl" />
+            <Image src="/images/logo-tile.svg" alt="شعار الريان" width={40} height={40} className="rounded-xl" />
           </Link>
           <p className="min-w-0 flex-1 truncate font-bold">الريان واريان · بوابة التجار</p>
           <Button variant="outline" size="sm" className="gap-1" onClick={logout}>
@@ -182,7 +182,7 @@ export default function MerchantPage() {
 
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
         {/* واجهة الترحيب */}
-        <section className="rounded-2xl border border-border bg-gradient-to-l from-primary/15 via-card to-card p-6 sm:p-8">
+        <section className="rounded-[26px] border border-border bg-gradient-to-br from-[#fffdf8] to-[#f3ead4] shadow-[0_18px_40px_-24px_#6b4e0f66] p-6 sm:p-8">
           <p className="text-sm text-muted-foreground">{greeting()}</p>
           <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">
             أهلاً بك، <span className="text-primary">{me.merchant.full_name}</span>

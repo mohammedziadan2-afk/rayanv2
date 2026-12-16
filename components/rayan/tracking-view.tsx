@@ -237,8 +237,8 @@ export function TrackingView({ info, scanning }: { info: ShipmentTrackingInfo | 
             >
               <defs>
                 <linearGradient id="t-rg" x1="0" x2="1">
-                  <stop offset="0" stopColor="#E3B95A" />
-                  <stop offset="1" stopColor="#7FE3F2" />
+                  <stop offset="0" stopColor="#b98a2b" />
+                  <stop offset="1" stopColor="#0a7d41" />
                 </linearGradient>
                 <linearGradient id="t-fj" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stopColor="rgba(20,105,140,.38)" />
@@ -304,11 +304,11 @@ export function TrackingView({ info, scanning }: { info: ShipmentTrackingInfo | 
                 <g ref={truckRef} filter="url(#t-glow)">
                   <g className="t-bob">
                     <circle className="t-halo" r={17} />
-                    <circle r={17} fill="#0C1A2A" stroke="#E3B95A" strokeWidth={2.4} />
+                    <circle r={17} fill="#fffdf8" stroke="#b98a2b" strokeWidth={2.4} />
                     <g
                       transform="translate(-9.5 -9.5) scale(.8)"
                       fill="none"
-                      stroke="#F7DFA2"
+                      stroke="#8a6410"
                       strokeWidth={2.2}
                       strokeLinecap="round"
                       strokeLinejoin="round"

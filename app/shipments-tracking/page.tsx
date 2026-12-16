@@ -16,7 +16,7 @@ export default function ShipmentsTrackingPage() {
             <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
               <Link href="/">
                 <div className="relative w-16 h-16 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-glow ring-2 ring-primary/20 flex-shrink-0 cursor-pointer hover:ring-primary/40 transition-all">
-                  <Image src="/images/logo.jpg" alt="شعار الريان" fill className="object-contain p-1 sm:p-2" />
+                  <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-1 sm:p-2" />
                 </div>
               </Link>
               <div className="min-w-0 flex-1">

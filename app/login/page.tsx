@@ -53,7 +53,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-xl border-primary/10">
         <CardHeader className="text-center space-y-6 pb-8">
           <div className="mx-auto relative w-32 h-32 rounded-2xl overflow-hidden shadow-lg">
-            <Image src="/images/logo.jpg" alt="شعار الريان" fill className="object-contain p-2" />
+            <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-2" />
           </div>
         </CardHeader>
         <CardContent>

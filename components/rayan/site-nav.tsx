@@ -21,7 +21,7 @@ export function SiteNav({ active }: { active: "home" | "tracking" }) {
       <div className="in">
         <Link className="brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.jpg" alt="شعار الريان" />
+          <img src="/images/logo-tile.svg" alt="شعار الريان" />
           <div>
             <b>الريان واريان</b>
             <small>للشحن والتوصيل</small>
@@ -29,7 +29,7 @@ export function SiteNav({ active }: { active: "home" | "tracking" }) {
         </Link>
         <nav className={`links${open ? " open" : ""}`}>
           {links.map((l) => (
-            <Link key={l.key} href={l.href} className={l.key === active ? "on" : undefined} onClick={() => setOpen(false)}>
+            <Link key={l.key} href={l.href} className={[l.key === active ? "on" : "", l.key === "merchants" ? "only-mobile" : ""].filter(Boolean).join(" ") || undefined} onClick={() => setOpen(false)}>
               {l.label}
             </Link>
           ))}

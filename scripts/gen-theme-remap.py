@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generates app/theme-remap.css.
+"""Generates app/theme-remap.css (Ivory palette).
 
 Remaps Tailwind colour utilities that are hard-coded across the app
-(bg-white, text-gray-700, bg-red-50, border-green-200, ...) to the dark
-navy/gold theme. Everything is scoped to screens and skipped on pages that
+(bg-white, text-gray-700, bg-red-50, border-green-200, ...) to the ivory
+(أبيض سكري) theme. Everything is scoped to screens and skipped on pages that
 contain a `.paper` element (printable pages such as invoices).
 """
 import sys
@@ -67,63 +67,62 @@ def rule(sel, decl):
 
 
 # ---------- surfaces / white ----------
+PAPER = (255, 253, 248)
 for o in OPAC:
     a = {"": 1, "/5": .05, "/10": .1, "/20": .2, "/30": .3, "/40": .4, "/50": .5,
          "/60": .6, "/70": .7, "/80": .8, "/90": .9, "/95": .95}[o]
-    rule(f".bg-white{esc(o)}", f"background-color:rgba(12,26,42,{a})")
-    rule(f".from-white{esc(o)}", f"--tw-gradient-from:rgba(12,26,42,{a})")
-    rule(f".via-white{esc(o)}", f"--tw-gradient-via:rgba(12,26,42,{a})")
-    rule(f".to-white{esc(o)}", f"--tw-gradient-to:rgba(12,26,42,{a})")
-    rule(f".border-white{esc(o)}", f"border-color:rgba(255,255,255,{min(a,.14)})")
+    rule(f".bg-white{esc(o)}", f"background-color:rgba(255,253,248,{a})")
+    rule(f".from-white{esc(o)}", f"--tw-gradient-from:rgba(255,253,248,{a})")
+    rule(f".via-white{esc(o)}", f"--tw-gradient-via:rgba(255,253,248,{a})")
+    rule(f".to-white{esc(o)}", f"--tw-gradient-to:rgba(255,253,248,{a})")
 
 # ---------- neutrals ----------
-NB = {"50": .035, "100": .06, "200": .09, "300": .13}
-NT = {"400": "#7d93a3", "500": "#8EA3B2", "600": "#A9BCC9", "700": "#C4D3DD",
-      "800": "#DCE7EE", "900": "#EAF1F6", "950": "#F4F8FB"}
-NBR = {"100": .07, "200": .1, "300": .15, "400": .22}
+NB = {"50": (250, 246, 236), "100": (243, 234, 212), "200": (232, 223, 201), "300": (221, 210, 182)}
+NT = {"400": "#8a857a", "500": "#6b675e", "600": "#5a564e", "700": "#3d3a36",
+      "800": "#2a282b", "900": "#1c1b1f", "950": "#1c1b1f"}
+NBR = {"100": "#efe7d3", "200": "#e8dfc9", "300": "#ddd2b6", "400": "#cdbf9b"}
 for n in NEUTRALS:
-    for sh, a in NB.items():
+    for sh, (r, g, b) in NB.items():
         for o in OPAC_MIN:
-            rule(f".bg-{n}-{sh}{esc(o)}", f"background-color:rgba(255,255,255,{a})")
-        for p in ("from", "via", "to"):
-            for o in OPAC_MIN:
-                rule(f".{p}-{n}-{sh}{esc(o)}", f"--tw-gradient-{p}:rgba(255,255,255,{a})")
-        # hover variants
-        rule(f".hover\\:bg-{n}-{sh}:hover", f"background-color:rgba(255,255,255,{min(a+.03,.16)})")
+            al = 1 if not o else int(o[1:]) / 100
+            rule(f".bg-{n}-{sh}{esc(o)}", f"background-color:rgba({r},{g},{b},{al})")
+            for p in ("from", "via", "to"):
+                rule(f".{p}-{n}-{sh}{esc(o)}", f"--tw-gradient-{p}:rgba({r},{g},{b},{al})")
+        hr, hg, hb = NB[{"50": "100", "100": "200", "200": "300", "300": "300"}[sh]]
+        rule(f".hover\\:bg-{n}-{sh}:hover", f"background-color:rgb({hr},{hg},{hb})")
     for sh, col in NT.items():
         rule(f".text-{n}-{sh}", f"color:{col}")
         rule(f".hover\\:text-{n}-{sh}:hover", f"color:{col}")
-    for sh, a in NBR.items():
-        rule(f".border-{n}-{sh}", f"border-color:rgba(255,255,255,{a})")
-        rule(f".divide-{n}-{sh}>:not(:last-child)", f"border-color:rgba(255,255,255,{a})")
-rule(".text-black", "color:#EAF1F6")
-rule(".bg-black\\/5", "background-color:rgba(255,255,255,.04)")
+    for sh, col in NBR.items():
+        rule(f".border-{n}-{sh}", f"border-color:{col}")
+        rule(f".divide-{n}-{sh}>:not(:last-child)", f"border-color:{col}")
+rule(".text-black", "color:#1c1b1f")
+rule(".border-white", "border-color:#e8dfc9")
+rule(".border-white\\/20", "border-color:rgba(255,255,255,.35)")
 
-# ---------- hues: collapse decorative colours into two tones ----------
-# cool/decorative hues -> steel blue (+ cyan tint), warm hues -> gold,
-# green and red keep their meaning (success / danger) but only as soft tints
-# and light text; saturated green fills are treated as decorative (steel).
-COOL = ["blue", "sky", "cyan", "indigo", "violet", "purple", "fuchsia", "pink", "teal"]
+# ---------- hues -> flag palette ----------
+# cool/decorative hues -> ink (fills) / gold-dark (text); warm -> gold;
+# greens/teal -> flag green; reds -> flag red.
+COOL = ["blue", "sky", "cyan", "indigo", "violet", "purple", "fuchsia", "pink"]
 WARM = ["amber", "yellow", "orange"]
-GREENS = ["green", "emerald", "lime"]
+GREENS = ["green", "emerald", "lime", "teal"]
 REDS = ["red", "rose"]
-CY, GD, GRN, RED = (59, 211, 234), (227, 185, 90), (62, 224, 143), (242, 101, 106)
-TINT = {"50": .08, "100": .13, "200": .20, "300": .30}
-STEEL = {"400": "#2B7FA3", "500": "#1E6C90", "600": "#14698C", "700": "#0F5878",
-         "800": "#0B4A66", "900": "#083A52"}
-STEEL_HOVER = {"400": "#1E6C90", "500": "#14698C", "600": "#0F5878", "700": "#0B4A66",
-               "800": "#083A52", "900": "#06304A"}
-GOLDD = {"400": "#C9972F", "500": "#B58526", "600": "#A87A1E", "700": "#8C6416",
-         "800": "#745210", "900": "#5C410C"}
-GOLDD_HOVER = {"400": "#B58526", "500": "#A87A1E", "600": "#8C6416", "700": "#745210",
-               "800": "#5C410C", "900": "#4a3409"}
-TEXT = {"cool": "#86DDEE", "warm": "#F0CD7E", "green": "#6BE6AA", "red": "#FF8F93"}
+RGB = {"cool": (185, 138, 43), "warm": (185, 138, 43), "green": (10, 125, 65), "red": (200, 16, 46)}
+INKRGB = (28, 27, 31)
+TINT = {"50": .08, "100": .13, "200": .22, "300": .32}
+SC = {
+    "cool": ({"400": "#3d3a36", "500": "#2b2a30", "600": "#1c1b1f", "700": "#1c1b1f", "800": "#141316", "900": "#0b0b0d"},
+             {"400": "#2b2a30", "500": "#1c1b1f", "600": "#141316", "700": "#0b0b0d", "800": "#0b0b0d", "900": "#000000"}),
+    "warm": ({"400": "#b98a2b", "500": "#a87a1e", "600": "#96701f", "700": "#8a6410", "800": "#745210", "900": "#5c410c"},
+             {"400": "#a87a1e", "500": "#96701f", "600": "#8a6410", "700": "#745210", "800": "#5c410c", "900": "#4a3409"}),
+    "green": ({"400": "#2f9a62", "500": "#0a7d41", "600": "#0a7d41", "700": "#086a37", "800": "#06572d", "900": "#054523"},
+              {"400": "#0a7d41", "500": "#086a37", "600": "#086a37", "700": "#06572d", "800": "#054523", "900": "#03381c"}),
+    "red": ({"400": "#d9344d", "500": "#c8102e", "600": "#c8102e", "700": "#a30d25", "800": "#8a0b20", "900": "#6e091a"},
+            {"400": "#c8102e", "500": "#a30d25", "600": "#a30d25", "700": "#8a0b20", "800": "#6e091a", "900": "#560715"}),
+}
+TEXT = {"cool": "#8a6410", "warm": "#8a6410", "green": "#0a7d41", "red": "#c8102e"}
 SAT = ["400", "500", "600", "700", "800", "900"]
 ALPHA_OP = {"/5": .05, "/10": .10, "/20": .20, "/30": .30, "/40": .40, "/50": .50, "/80": .80, "/90": .90}
-
-
-def tint_rgb(h):
-    return CY if h in COOL else GD if h in WARM else GRN if h in GREENS else RED
 
 
 def group(h):
@@ -131,9 +130,8 @@ def group(h):
 
 
 for h in COOL + WARM + GREENS + REDS:
-    r, g, b = tint_rgb(h)
     grp = group(h)
-    # --- soft tints (backgrounds / gradient stops / borders) ---
+    r, g, b = RGB[grp]
     for sh, a in TINT.items():
         for o in OPAC_MIN:
             rule(f".bg-{h}-{sh}{esc(o)}", f"background-color:rgba({r},{g},{b},{a})")
@@ -142,19 +140,16 @@ for h in COOL + WARM + GREENS + REDS:
         rule(f".hover\\:bg-{h}-{sh}:hover", f"background-color:rgba({r},{g},{b},{min(a+.06,.4)})")
     for sh in ("100", "200", "300", "400", "500", "600"):
         for o in ["", "/10", "/20", "/30", "/40", "/50", "/60"]:
-            al = .30 if sh in ("100", "200", "300") else .35
+            al = .30 if sh in ("100", "200", "300") else .45
             if o:
                 al = int(o[1:]) / 100 * (1.0 if int(o[1:]) >= 40 else 1.2)
-            rule(f".border-{h}-{sh}{esc(o)}", f"border-color:rgba({r},{g},{b},{min(al,.5):.2f})")
-    # --- text ---
+            rule(f".border-{h}-{sh}{esc(o)}", f"border-color:rgba({r},{g},{b},{min(al,.55):.2f})")
     shades = ("300", "400", "500", "600", "700", "800", "900") if grp in ("cool", "warm") else ("500", "600", "700", "800", "900")
     for sh in shades:
         rule(f".text-{h}-{sh}", f"color:{TEXT[grp]}")
         rule(f".hover\\:text-{h}-{sh}:hover", f"color:{TEXT[grp]}")
-    # --- saturated fills ---
-    if grp == "red":
-        continue  # destructive actions keep their red
-    scale, hov = (GOLDD, GOLDD_HOVER) if grp == "warm" else (STEEL, STEEL_HOVER)
+    scale, hov = SC[grp]
+    ar, ag, ab = INKRGB if grp == "cool" else RGB[grp]
     for sh in SAT:
         rule(f".bg-{h}-{sh}", f"background-color:{scale[sh]}")
         rule(f".hover\\:bg-{h}-{sh}:hover", f"background-color:{hov[sh]}")
@@ -162,19 +157,12 @@ for h in COOL + WARM + GREENS + REDS:
             rule(f".{pfx}-{h}-{sh}", f"--tw-gradient-{pfx}:{scale[sh]}")
             rule(f".hover\\:{pfx}-{h}-{sh}:hover", f"--tw-gradient-{pfx}:{hov[sh]}")
         for o, al in ALPHA_OP.items():
-            r2, g2, b2 = GD if grp == "warm" else CY
-            rule(f".bg-{h}-{sh}{esc(o)}", f"background-color:rgba({r2},{g2},{b2},{al})")
+            rule(f".bg-{h}-{sh}{esc(o)}", f"background-color:rgba({ar},{ag},{ab},{al})")
             for pfx in ("from", "via", "to"):
-                rule(f".{pfx}-{h}-{sh}{esc(o)}", f"--tw-gradient-{pfx}:rgba({r2},{g2},{b2},{al})")
-
-# ---------- buttons whose own background replaces the gold primary ----------
-# primary-foreground is dark now (text on gold). Buttons that override the
-# background (translucent / gradient) expect the old white label.
-out.append(f'{SCOPE} [data-slot="button"].text-primary-foreground:not(.bg-primary){{color:#fff}}')
-out.append(f'{SCOPE} [data-slot="button"].text-primary-foreground[class*="from-"]{{color:#fff}}')
+                rule(f".{pfx}-{h}-{sh}{esc(o)}", f"--tw-gradient-{pfx}:rgba({ar},{ag},{ab},{al})")
 
 css = """/* GENERATED by scripts/gen-theme-remap.py - do not edit by hand.
- * Maps hard-coded Tailwind light-theme colours to the dark navy/gold theme.
+ * Maps hard-coded Tailwind colours to the Ivory (أبيض سكري) flag palette.
  * Unlayered on purpose: it must win over Tailwind's layered utilities.
  * Screen only; pages containing a .paper element (e.g. invoices) and print
  * output keep the original light colours. */

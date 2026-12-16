@@ -1,0 +1,123 @@
+/* ===== «أبيض سكري» — لمسات النظام (الشريط، الحركة، الأزرار، الظلال) ===== */
+@media screen {
+  /* شريط علوي رفيع متحرك: أسود، أبيض، أخضر، أحمر */
+  body::before {
+    content: "";
+    position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 9999; pointer-events: none;
+    background: linear-gradient(90deg, #1c1b1f, #ffffff, #0a7d41, #c8102e, #1c1b1f, #ffffff, #0a7d41, #c8102e);
+    background-size: 200% 100%;
+    animation: iv-flag 8s linear infinite;
+  }
+  @keyframes iv-flag { to { background-position: -200% 0; } }
+
+  body { background: #faf6ec; }
+
+  /* البطاقات: زوايا كبيرة وظل ناعم بلمسة ذهبية */
+  [data-slot="card"] { border-radius: 26px; box-shadow: 0 18px 40px -24px #6b4e0f66; border-color: #e8dfc9; }
+  [data-slot="dialog-content"], [data-slot="sheet-content"] { background: #fffdf8; border-color: #e8dfc9; }
+  [data-slot="button"] { border-radius: 14px; }
+
+  /* الصفحات العامة (.rn) */
+  .rn { --shadow: 0 18px 40px -24px #6b4e0f66; }
+  .rn .nav .in { background: rgba(255,253,248,.82); border-color: #e8dfc9; box-shadow: 0 18px 40px -24px #6b4e0f66; }
+  .rn .links a { color: #6b675e; }
+  .rn .btn-gold, .rn .h-act.h-pri {
+    background: #1c1b1f; color: #fff; box-shadow: 0 14px 30px -14px #1c1b1f99;
+  }
+  .rn .btn-gold:hover { box-shadow: 0 18px 36px -12px #1c1b1fb3; }
+  .rn .h-act.h-pri small { color: rgba(255,255,255,.75); }
+  .rn .h-act.h-pri .h-go { color: #b98a2b; }
+  .rn .h-act.h-pri .h-ic { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: #e0b457; }
+  .rn .btn-ghost { background: #fffdf8; border-color: #e8dfc9; }
+  .rn .btn-ghost:hover { background: #f3ead4; }
+  .rn .h-act, .rn .h-svc, .rn .h-cc, .rn .t-card, .rn .t-steps, .rn .ck, .rn .bx, .rn .live-card, .rn .glass {
+    background: #fffdf8; box-shadow: 0 18px 40px -24px #6b4e0f66;
+  }
+  .rn .h-act.h-pri { background: #1c1b1f; }
+  .rn .h-hero, .rn .t-hero { background: radial-gradient(900px 480px at 50% -10%, rgba(185,138,43,.14), transparent 62%), #faf6ec; }
+  .rn .glass { border-color: #e8dfc9; backdrop-filter: none; }
+
+  /* عنوان بتدرّج متحرك: أحمر ← أسود ← أخضر */
+  .rn .h-hero h1, .rn .t-hero h1, .rn h1.big, .iv-title {
+    background: linear-gradient(90deg, #c8102e, #1c1b1f, #0a7d41, #1c1b1f, #c8102e);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: iv-title 9s linear infinite;
+  }
+  @keyframes iv-title { to { background-position: -250% 0; } }
+  .rn .gold { background: linear-gradient(95deg, #8a6410, #b98a2b 60%, #96701f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* كتل ضبابية ملوّنة متحركة في الخلفية */
+  .rn .h-hero, .rn .t-hero { position: relative; overflow: hidden; isolation: isolate; }
+  .rn .h-hero::before, .rn .t-hero::before {
+    content: ""; position: absolute; z-index: -1; width: 360px; height: 360px; border-radius: 50%;
+    background: rgba(200,16,46,.10); filter: blur(70px); top: -80px; inset-inline-end: 4%;
+    animation: iv-blob 15s ease-in-out infinite; pointer-events: none;
+  }
+  .rn .h-hero::after, .rn .t-hero::after {
+    content: ""; position: absolute; z-index: -1; width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(10,125,65,.10); filter: blur(70px); bottom: -60px; inset-inline-start: 4%;
+    animation: iv-blob 17s ease-in-out infinite reverse; pointer-events: none;
+  }
+  @keyframes iv-blob { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-30px); } }
+
+  /* حلقة ذهبية متقطعة تدور حول الشعار */
+  .rn .h-logo { position: relative; overflow: visible; border-color: #b98a2b; box-shadow: 0 18px 40px -24px #6b4e0f66; }
+  .rn .h-logo::after {
+    content: ""; position: absolute; inset: -14px; border-radius: 38px; border: 2px dashed #b98a2b;
+    animation: iv-spin 22s linear infinite; pointer-events: none;
+  }
+  @keyframes iv-spin { to { transform: rotate(360deg); } }
+
+  /* دخول تدريجي للبطاقات */
+  .rn .h-svc, .rn .h-cc, .rn .h-act, .rn .h-step, .rn .h-photos figure { animation: iv-rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes iv-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* صور بتقريب بطيء (Ken Burns) */
+  .rn .h-photos figure img, .rn .h-photo img, .rn .gal figure img { animation: iv-ken 18s ease-in-out infinite alternate; }
+  @keyframes iv-ken { from { transform: scale(1); } to { transform: scale(1.1); } }
+  .rn .h-photos figure, .rn .h-photo, .rn .gal figure { overflow: hidden; }
+  .rn .h-photos figcaption { color: #fff; background: linear-gradient(transparent, #0b0b0dE6); }
+
+  /* شريط نصي متحرك */
+  .iv-marquee { overflow: hidden; background: #1c1b1f; color: #fff; padding: 9px 0; white-space: nowrap; }
+  .iv-marquee > div { display: inline-block; padding-inline-start: 100%; animation: iv-mq 30s linear infinite; font-weight: 700; font-size: 14px; }
+  .iv-marquee b { color: #e0b457; margin-inline: 14px; }
+  @keyframes iv-mq { to { transform: translateX(100%); } }
+  [dir="rtl"] .iv-marquee > div, .rn .iv-marquee > div { animation-name: iv-mq-rtl; }
+  @keyframes iv-mq-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+  /* أشرطة داكنة بنص أبيض */
+  .rn .h-cta, .rn .t-help, .rn .cta, .rn .help { color: #fff; }
+  .rn .h-cta h2, .rn .t-help b, .rn .cta h2, .rn .cta h3, .rn .help b { color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .rn .h-hero h1, .rn .t-hero h1, .rn h1.big, .iv-title, .rn .h-logo::after,
+  .rn .h-photos figure img, .rn .h-photo img, .iv-marquee > div, .rn .h-hero::before, .rn .h-hero::after,
+  .rn .t-hero::before, .rn .t-hero::after { animation: none !important; }
+}
+
+.rn .h-photos figure img { width: 100%; height: 100%; object-fit: cover; }
+
+@media screen {
+  .rn .t-hero h1.t-rv { animation: t-rise .75s cubic-bezier(.2,.8,.2,1) 80ms forwards, iv-title 9s linear infinite; }
+}
+
+@media screen {
+  .rn .links a, .rn .brand b, .rn .brand small, .rn .nav .btn { white-space: nowrap; }
+  .rn .links a.only-mobile { display: none; }
+  .rn .links.open a.only-mobile { display: block; }
+  .rn .links.open { background: rgba(255,253,248,.98); border-color: #e8dfc9; box-shadow: 0 18px 40px -24px #6b4e0f66; }
+}
+
+@media screen {
+  /* أشرطة الرأس الداكنة */
+  header[class*="bg-gradient-to-r"] { --tw-gradient-from: #1c1b1f !important; --tw-gradient-to: #2b2a30 !important; }
+  .iv-bar { background: #1c1b1f; color: #fff; }
+}
+
+/* الشعار المرسوم (SVG): بطاقة سكرية بدل الصورة الكحلية */
+.rn .brand img, .rn .h-logo img { background: #fffdf8; object-fit: contain; }
+.rn .h-logo { background: #fffdf8; }
+.rn .h-logo img, .rn .brand img { border-radius: inherit; }

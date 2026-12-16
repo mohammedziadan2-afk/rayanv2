@@ -294,10 +294,10 @@ export default function ReportsPage() {
             text-align: center; 
             margin-bottom: 30px; 
             padding-bottom: 20px;
-            border-bottom: 3px solid #1e3a5f;
+            border-bottom: 3px solid #1c1b1f;
           }
           .header h1 { 
-            color: #1e3a5f; 
+            color: #1c1b1f; 
             font-size: 28px; 
             margin-bottom: 10px;
           }
@@ -326,10 +326,10 @@ export default function ReportsPage() {
             transition: all 0.3s;
           }
           .btn-print { 
-            background: linear-gradient(135deg, #1e3a5f, #2d5a87); 
+            background: linear-gradient(135deg, #1c1b1f, #1c1b1f); 
             color: white;
           }
-          .btn-print:hover { background: linear-gradient(135deg, #2d5a87, #1e3a5f); }
+          .btn-print:hover { background: linear-gradient(135deg, #1c1b1f, #1c1b1f); }
           .btn-close { 
             background: #f5f5f5; 
             color: #333;
@@ -367,7 +367,7 @@ export default function ReportsPage() {
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
           }
           th { 
-            background: linear-gradient(135deg, #1e3a5f, #2d5a87); 
+            background: linear-gradient(135deg, #1c1b1f, #1c1b1f); 
             color: white; 
             padding: 15px 12px;
             font-weight: 600;
@@ -414,7 +414,7 @@ export default function ReportsPage() {
           .month-name {
             font-size: 18px;
             font-weight: bold;
-            color: #1e3a5f;
+            color: #1c1b1f;
             margin-bottom: 15px;
             padding-bottom: 10px;
             border-bottom: 2px solid #e9ecef;
@@ -481,7 +481,7 @@ export default function ReportsPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 pb-24">
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#1e3a5f] via-[#2d5a87] to-[#1e3a5f] text-white">
+      <div className="bg-gradient-to-r from-[#1c1b1f] via-[#1c1b1f] to-[#1c1b1f] text-white">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -535,7 +535,7 @@ export default function ReportsPage() {
               <Button
                 onClick={handleFilter}
                 disabled={loading}
-                className="w-full gap-2 bg-gradient-to-r from-[#1e3a5f] to-[#2d5a87] hover:from-[#2d5a87] hover:to-[#1e3a5f]"
+                className="w-full gap-2 bg-gradient-to-r from-[#1c1b1f] to-[#1c1b1f] hover:from-[#1c1b1f] hover:to-[#1c1b1f]"
               >
                 {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <TrendingUp className="w-4 h-4" />}
                 تحديث التقارير

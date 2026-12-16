@@ -26,7 +26,7 @@ export function AddShipmentButton({ variant = "default" }: AddShipmentButtonProp
         {variant === "orange" ? (
           <Button
             size="sm"
-            className="gap-1 sm:gap-2 p-2 sm:px-4 bg-gradient-to-r from-[#F7DFA2] via-[#E3B95A] to-[#C58F2C] hover:brightness-105 text-[#2b1e03] font-bold border-0 shadow-lg hover:shadow-xl transition-all duration-300"
+            className="gap-1 sm:gap-2 p-2 sm:px-4 bg-gradient-to-r from-[#8a6410] via-[#b98a2b] to-[#C58F2C] hover:brightness-105 text-[#2b1e03] font-bold border-0 shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <PackagePlus className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="hidden sm:inline">إضافة شحنة جديدة</span>
@@ -35,7 +35,7 @@ export function AddShipmentButton({ variant = "default" }: AddShipmentButtonProp
           <Button
             size="lg"
             variant="default"
-            className="gap-2 glass-effect hover:shadow-glow transition-all duration-300 bg-gradient-to-r from-[#F7DFA2] via-[#E3B95A] to-[#C58F2C] hover:brightness-105 text-[#2b1e03] font-bold border-0 shadow-lg w-full sm:w-auto"
+            className="gap-2 glass-effect hover:shadow-glow transition-all duration-300 bg-gradient-to-r from-[#8a6410] via-[#b98a2b] to-[#C58F2C] hover:brightness-105 text-[#2b1e03] font-bold border-0 shadow-lg w-full sm:w-auto"
           >
             <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="text-sm sm:text-base">إضافة شحنة جديدة</span>

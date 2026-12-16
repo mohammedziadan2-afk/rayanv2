@@ -1064,7 +1064,7 @@ export default function GoldAnalysisPage() {
                         <SimpleAreaChart 
                           data={data.interestRate.history} 
                           dataKey="rate" 
-                          color="#3B82F6" 
+                          color="#b98a2b" 
                           height={200}
                           formatValue={(v) => `${v}%`}
                         />

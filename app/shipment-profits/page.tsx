@@ -110,7 +110,7 @@ export default function ShipmentProfitsPage() {
           <div className="flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
               <div className="relative w-16 h-16 sm:w-24 sm:h-24 rounded-xl sm:rounded-2xl overflow-hidden shadow-glow ring-2 ring-green-500/20 flex-shrink-0">
-                <Image src="/images/logo.jpg" alt="شعار الريان" fill className="object-contain p-1 sm:p-2" />
+                <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-1 sm:p-2" />
               </div>
               <div className="min-w-0 flex-1">
                 <h1 className="text-sm sm:text-xl md:text-2xl lg:text-3xl font-bold bg-gradient-to-l from-green-600 via-green-500 to-emerald-500 bg-clip-text text-transparent leading-tight">

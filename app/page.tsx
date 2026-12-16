@@ -86,7 +86,7 @@ export default function LandingPage() {
           <div className="h-in">
             <div className="h-logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo.jpg" alt="شعار الريان" />
+              <img src="/images/logo-tile.svg" alt="شعار الريان" />
             </div>
             <h1>
               <span>مؤسسة الريان واريان</span>

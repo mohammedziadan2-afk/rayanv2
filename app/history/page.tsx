@@ -478,7 +478,7 @@ export default function ShippingHistoryPage() {
           }
           
           .text-primary {
-            color: #3b82f6 !important;
+            color: #b98a2b !important;
           }
           
           .text-green-600 {

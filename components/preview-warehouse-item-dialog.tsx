@@ -207,12 +207,12 @@ export function PreviewWarehouseItemDialog({
           .header {
             text-align: center;
             margin-bottom: 15px;
-            border-bottom: 3px solid #2563eb;
+            border-bottom: 3px solid #b98a2b;
             padding-bottom: 10px;
           }
           .header h1 {
             font-size: 18px;
-            color: #2563eb;
+            color: #b98a2b;
             margin-bottom: 5px;
           }
           .header p {
@@ -246,7 +246,7 @@ export function PreviewWarehouseItemDialog({
           }
           .total-box.received { 
             background: #dbeafe; 
-            border-color: #2563eb;
+            border-color: #b98a2b;
           }
           .total-box.delivered { 
             background: #fef3c7; 
@@ -284,7 +284,7 @@ export function PreviewWarehouseItemDialog({
           .item-title {
             font-size: 13px;
             font-weight: bold;
-            color: #2563eb;
+            color: #b98a2b;
           }
           .item-badge {
             display: inline-block;
@@ -313,7 +313,7 @@ export function PreviewWarehouseItemDialog({
           }
           .quantity-box.received { 
             background: #dbeafe; 
-            border-color: #2563eb;
+            border-color: #b98a2b;
           }
           .quantity-box.delivered { 
             background: #fef3c7; 
@@ -356,7 +356,7 @@ export function PreviewWarehouseItemDialog({
             border: 1px solid #ddd;
           }
           .history-table th { 
-            background: #2563eb; 
+            background: #b98a2b; 
             color: white; 
             font-weight: bold;
           }
@@ -372,7 +372,7 @@ export function PreviewWarehouseItemDialog({
             font-weight: bold;
           }
           .badge-received {
-            background: #2563eb;
+            background: #b98a2b;
             color: white;
             padding: 2px 6px;
             border-radius: 6px;

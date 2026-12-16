@@ -225,7 +225,7 @@ export function InventoryDetails({ inventoryName, onBack }: InventoryDetailsProp
             font-size: 12px;
             font-weight: bold;
             margin-bottom: 10px;
-            color: #2563eb;
+            color: #b98a2b;
           }
           .quantities {
             display: grid;
@@ -263,7 +263,7 @@ export function InventoryDetails({ inventoryName, onBack }: InventoryDetailsProp
             border: 1px solid #ddd;
           }
           th { 
-            background: #2563eb; 
+            background: #b98a2b; 
             color: white; 
             font-weight: bold;
             font-size: 9px;

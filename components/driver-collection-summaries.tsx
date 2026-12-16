@@ -130,8 +130,8 @@ export function DriverCollectionSummaries({ driver, sessions }: DriverCollection
           * { box-sizing: border-box; margin: 0; padding: 0; }
           body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f1f5f9; color: #111827; }
           .sheet { width: 190mm; margin: 0 auto; padding: 6mm 0; }
-          .header { text-align: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #0891b2; }
-          .header h1 { color: #0891b2; font-size: 18px; margin-bottom: 4px; }
+          .header { text-align: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #0a7d41; }
+          .header h1 { color: #0a7d41; font-size: 18px; margin-bottom: 4px; }
           .header p { color: #6b7280; font-size: 12px; }
           .driver-name { font-size: 14px; font-weight: 600; color: #374151; margin-top: 4px; }
           .summary-grid { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -143,7 +143,7 @@ export function DriverCollectionSummaries({ driver, sessions }: DriverCollection
           .red { color: #dc2626; }
           .section-title { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; }
           table { width: 100%; border-collapse: collapse; font-size: 11px; }
-          thead th { background: #0891b2; color: #fff; padding: 6px 5px; text-align: right; font-weight: 600; border: 1px solid #0e7490; }
+          thead th { background: #0a7d41; color: #fff; padding: 6px 5px; text-align: right; font-weight: 600; border: 1px solid #0e7490; }
           tbody td { padding: 5px; border: 1px solid #e5e7eb; vertical-align: middle; }
           tbody tr:nth-child(even) { background: #f9fafb; }
           .row-collect { background: #f0fdf4 !important; }
@@ -162,10 +162,10 @@ export function DriverCollectionSummaries({ driver, sessions }: DriverCollection
           .b-received { background: #fef3c7; color: #b45309; }
           .b-paid { background: #fee2e2; color: #b91c1c; }
           .footer { text-align: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #9ca3af; }
-          .action-buttons { display: flex; justify-content: center; gap: 10px; padding: 12px; position: sticky; top: 0; background: #0891b2; z-index: 10; }
+          .action-buttons { display: flex; justify-content: center; gap: 10px; padding: 12px; position: sticky; top: 0; background: #0a7d41; z-index: 10; }
           .action-buttons button { padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; min-height: 44px; min-width: 110px; }
           .print-btn { background: #22c55e; color: white; }
-          .close-btn { background: #ffffff; color: #0891b2; }
+          .close-btn { background: #ffffff; color: #0a7d41; }
           @media print {
             body { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
             .sheet { width: 100%; padding: 0; }

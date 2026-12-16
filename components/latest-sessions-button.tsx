@@ -71,14 +71,14 @@ export function LatestSessionsButton() {
             <style>
               * { box-sizing: border-box; margin: 0; padding: 0; }
               body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 20px; direction: rtl; }
-              h1 { text-align: center; margin-bottom: 20px; color: #0891b2; }
+              h1 { text-align: center; margin-bottom: 20px; color: #0a7d41; }
               table { width: 100%; border-collapse: collapse; margin-top: 10px; }
               th, td { border: 1px solid #ddd; padding: 12px 8px; text-align: center; }
-              th { background-color: #0891b2; color: white; font-weight: bold; }
+              th { background-color: #0a7d41; color: white; font-weight: bold; }
               tr:nth-child(even) { background-color: #f9f9f9; }
               .status-approved { color: #16a34a; font-weight: bold; }
               .status-pending { color: #f59e0b; font-weight: bold; }
-              .amount { font-weight: bold; color: #0891b2; }
+              .amount { font-weight: bold; color: #0a7d41; }
               .print-date { text-align: center; color: #666; margin-top: 20px; font-size: 12px; }
               @media print { body { padding: 0; } }
             </style>

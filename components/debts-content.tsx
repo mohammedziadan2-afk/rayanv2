@@ -293,7 +293,7 @@ export function DebtsContent({ initialDebts }: DebtsContentProps) {
               </Link>
               {/* </CHANGE> */}
               <div className="relative w-16 h-16 rounded-xl overflow-hidden shadow-glow ring-2 ring-primary/20">
-                <Image src="/images/logo.jpg" alt="شعار الريان" fill className="object-contain p-2" />
+                <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-2" />
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-l from-primary via-primary/80 to-accent bg-clip-text text-transparent">

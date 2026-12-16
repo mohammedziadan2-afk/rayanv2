@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="wrap">
         <Link className="brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.jpg" alt="" />
+          <img src="/images/logo-tile.svg" alt="" />
           <div>
             <b>مؤسسة الريان واريان</b>
             <small>للشحن والتوصيل</small>

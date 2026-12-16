@@ -143,7 +143,7 @@ export default function CustomersPage() {
             <div className="flex items-center gap-2 sm:gap-4">
               <Link href="/" className="group">
                 <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden shadow-glow group-hover:scale-110 transition-transform duration-300">
-                  <Image src="/images/logo.jpg" alt="شعار المؤسسة" fill className="object-cover" />
+                  <Image src="/images/logo-tile.svg" alt="شعار المؤسسة" fill className="object-cover" />
                 </div>
               </Link>
               <div>
@@ -175,7 +175,7 @@ export default function CustomersPage() {
                   className="absolute inset-0 rounded-full border-2 sm:border-4 border-transparent border-t-primary border-r-secondary animate-spin"
                   style={{ animationDuration: "4s" }}
                 ></div>
-                <Image src="/images/logo.jpg" alt="شعار مؤسسة الريان واريان" fill className="object-cover" />
+                <Image src="/images/logo-tile.svg" alt="شعار مؤسسة الريان واريان" fill className="object-cover" />
               </div>
 
               {/* Orbiting dots */}

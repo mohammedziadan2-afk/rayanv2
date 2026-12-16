@@ -9,6 +9,7 @@ import { AuthProvider } from "@/components/auth-provider"
 import { VisitorTracker } from "@/components/visitor-tracker"
 import "./globals.css"
 import "./theme-remap.css"
+import "./ivory.css"
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -38,9 +39,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/images/logo.jpg", type: "image/jpeg" },
+      { url: "/images/logo-tile.svg", type: "image/svg+xml" },
     ],
-    apple: "/images/logo.jpg",
+    apple: "/images/logo-tile.png",
     shortcut: "/favicon.ico",
   },
   openGraph: {
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "مؤسسة الريان واريان للشحن",
     images: [
       {
-        url: "/images/logo.jpg",
+        url: "/images/logo-tile.png",
         width: 1200,
         height: 630,
         alt: "الريان واريان للشحن",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "الريان واريان - توصيل طرود من الأردن إلى فلسطين",
     description: "خدمة توصيل الطرود والشحنات من الأردن إلى فلسطين بأسعار منافسة وسرعة عالية",
-    images: ["/images/logo.jpg"],
+    images: ["/images/logo-tile.png"],
   },
   robots: {
     index: true,
@@ -97,7 +98,7 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#050b14" />
-        <link rel="apple-touch-icon" href="/images/logo.jpg" />
+        <link rel="apple-touch-icon" href="/images/logo-tile.png" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="canonical" href="https://yourwebsite.com" />
       </head>
@@ -121,7 +122,7 @@ export default function RootLayout({
             name: "مؤسسة الريان واريان للشحن",
             description: "خدمة توصيل الطرود والشحنات من الأردن إلى فلسطين",
             url: "https://yourwebsite.com",
-            logo: "https://yourwebsite.com/images/logo.jpg",
+            logo: "https://yourwebsite.com/images/logo-tile.png",
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "خدمة العملاء",

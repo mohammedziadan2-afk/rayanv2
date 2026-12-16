@@ -13,7 +13,7 @@ export default function ExpensesPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="relative w-32 h-32 rounded-2xl overflow-hidden shadow-glow-accent ring-2 ring-accent/20">
-                <Image src="/images/logo.jpg" alt="شعار الريان" fill className="object-contain p-2" />
+                <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-2" />
               </div>
               <div>
                 <h1 className="text-3xl font-bold bg-gradient-to-l from-accent via-accent/80 to-primary bg-clip-text text-transparent">
