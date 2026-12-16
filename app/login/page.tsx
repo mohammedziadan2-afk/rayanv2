@@ -1,5 +1,6 @@
 "use client"
 
+import { BrandLockup } from "@/components/rayan/brand-lockup"
 import type React from "react"
 
 import { useState } from "react"
@@ -52,9 +53,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50/50 via-white to-purple-50/30 p-4">
       <Card className="w-full max-w-md shadow-xl border-primary/10">
         <CardHeader className="text-center space-y-6 pb-8">
-          <div className="mx-auto relative w-32 h-32 rounded-2xl overflow-hidden shadow-lg">
-            <Image src="/images/logo-tile.svg" alt="شعار الريان" fill className="object-contain p-2" />
-          </div>
+          <BrandLockup size={120} />
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">

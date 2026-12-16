@@ -540,8 +540,8 @@ export default function SubscriberDetailPage() {
         <style>
           .pdf-root * { margin: 0; padding: 0; box-sizing: border-box; }
           .pdf-root { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; padding: 16px; direction: rtl; background: #ffffff; color: #111; width: 100%; max-width: 800px; margin: 0 auto; }
-          .pdf-root .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #1c1b1f; padding-bottom: 16px; }
-          .pdf-root .header h1 { color: #1c1b1f; font-size: 22px; margin-bottom: 5px; }
+          .pdf-root .header { text-align: center; margin-bottom: 24px; border-bottom: 2px solid #0b2540; padding-bottom: 16px; }
+          .pdf-root .header h1 { color: #0b2540; font-size: 22px; margin-bottom: 5px; }
           .pdf-root .header p { color: #666; font-size: 14px; }
           .pdf-root .subscriber-info { background: #f5f5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
           .pdf-root .subscriber-info h2 { font-size: 18px; margin-bottom: 10px; color: #333; }
@@ -555,11 +555,11 @@ export default function SubscriberDetailPage() {
           .pdf-root .summary-item.due { background: #dbeafe; border: 1px solid #b98a2b; }
           .pdf-root .summary-item label { display: block; font-size: 12px; color: #666; margin-bottom: 5px; }
           .pdf-root .summary-item span { font-size: 20px; font-weight: bold; }
-          .pdf-root h3 { margin: 20px 0 10px; font-size: 15px; color: #1c1b1f; }
+          .pdf-root h3 { margin: 20px 0 10px; font-size: 15px; color: #0b2540; }
           .pdf-root .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
           .pdf-root table { width: 100%; border-collapse: collapse; margin-top: 8px; min-width: 560px; }
           .pdf-root th, .pdf-root td { border: 1px solid #ddd; padding: 8px; text-align: right; font-size: 12px; }
-          .pdf-root th { background: #1c1b1f; color: white; }
+          .pdf-root th { background: #0b2540; color: white; }
           .pdf-root tbody tr:nth-child(even) { background: #f9f9f9; }
           .pdf-root .pos { color: #16a34a; font-weight: bold; }
           .pdf-root .neg { color: #dc2626; font-weight: bold; }
@@ -693,7 +693,7 @@ export default function SubscriberDetailPage() {
           .toolbar {
             position: sticky; top: 0; z-index: 10;
             display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
-            padding: 12px 16px; background: #1c1b1f;
+            padding: 12px 16px; background: #0b2540;
             box-shadow: 0 2px 8px rgba(0,0,0,0.15);
           }
           .toolbar button {
@@ -702,7 +702,7 @@ export default function SubscriberDetailPage() {
             cursor: pointer; min-height: 44px; min-width: 120px;
           }
           .toolbar .btn-print { background: #22c55e; color: #fff; }
-          .toolbar .btn-close { background: #ffffff; color: #1c1b1f; }
+          .toolbar .btn-close { background: #ffffff; color: #0b2540; }
           .page { padding: 16px 8px 40px; }
           @media print {
             html, body { background: #ffffff; }

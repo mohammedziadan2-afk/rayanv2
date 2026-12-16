@@ -22,19 +22,20 @@
   .rn .nav .in { background: rgba(255,253,248,.82); border-color: #e8dfc9; box-shadow: 0 18px 40px -24px #6b4e0f66; }
   .rn .links a { color: #6b675e; }
   .rn .btn-gold, .rn .h-act.h-pri {
-    background: #1c1b1f; color: #fff; box-shadow: 0 14px 30px -14px #1c1b1f99;
+    background: var(--iv-foil); color: #0b2540; border: 1px solid #8a641044;
+    box-shadow: inset 0 1px 0 #fff8, 0 12px 24px -12px #8a6410cc;
   }
-  .rn .btn-gold:hover { box-shadow: 0 18px 36px -12px #1c1b1fb3; }
-  .rn .h-act.h-pri small { color: rgba(255,255,255,.75); }
-  .rn .h-act.h-pri .h-go { color: #b98a2b; }
-  .rn .h-act.h-pri .h-ic { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: #e0b457; }
+  .rn .btn-gold:hover { box-shadow: inset 0 1px 0 #fff8, 0 16px 30px -10px #8a6410e6; }
+  .rn .h-act.h-pri small { color: rgba(11,37,64,.75); }
+  .rn .h-act.h-pri .h-go { color: #0b2540; }
+  .rn .h-act.h-pri .h-ic { background: rgba(11,37,64,.12); border-color: rgba(11,37,64,.25); color: #0b2540; }
   .rn .btn-ghost { background: #fffdf8; border-color: #e8dfc9; }
   .rn .btn-ghost:hover { background: #f3ead4; }
+  [data-slot="card"]:not([class*="bg-gradient"]):not([class*="bg-"]) { background-color: #fffdf8; }
   .rn .h-act, .rn .h-svc, .rn .h-cc, .rn .t-card, .rn .t-steps, .rn .ck, .rn .bx, .rn .live-card, .rn .glass {
     background: #fffdf8; box-shadow: 0 18px 40px -24px #6b4e0f66;
   }
-  .rn .h-act.h-pri { background: #1c1b1f; }
-  .rn .h-hero, .rn .t-hero { background: radial-gradient(900px 480px at 50% -10%, rgba(185,138,43,.14), transparent 62%), #faf6ec; }
+    .rn .h-hero, .rn .t-hero { background: radial-gradient(900px 480px at 50% -10%, rgba(185,138,43,.14), transparent 62%), #faf6ec; }
   .rn .glass { border-color: #e8dfc9; backdrop-filter: none; }
 
   /* عنوان بتدرّج متحرك: أحمر ← أسود ← أخضر */
@@ -88,7 +89,7 @@
   @keyframes iv-mq-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
 
   /* أشرطة داكنة بنص أبيض */
-  .rn .h-cta, .rn .t-help, .rn .cta, .rn .help { color: #fff; }
+  .rn .h-cta, .rn .t-help, .rn .cta, .rn .help { color: #f6ecd2; border: 1px solid #d4a63f99; }
   .rn .h-cta h2, .rn .t-help b, .rn .cta h2, .rn .cta h3, .rn .help b { color: #fff; }
 }
 
@@ -113,11 +114,68 @@
 
 @media screen {
   /* أشرطة الرأس الداكنة */
-  header[class*="bg-gradient-to-r"] { --tw-gradient-from: #1c1b1f !important; --tw-gradient-to: #2b2a30 !important; }
-  .iv-bar { background: #1c1b1f; color: #fff; }
+  header[class*="bg-gradient-to-r"] { --tw-gradient-from: #fffdf8 !important; --tw-gradient-to: #f6ecd0 !important; --tw-gradient-via: #fffdf8 !important; color: #0b2540 !important; border-bottom: 1px solid #d4a63f; }
+  header[class*="bg-gradient-to-r"] [class*="text-white"], header[class*="bg-gradient-to-r"] [class*="text-amber"], header[class*="bg-gradient-to-r"] [class*="text-orange"] { color: #0b2540 !important; }
+  header[class*="bg-gradient-to-r"] .hover\:bg-white\/20:hover { background: #f3ead4 !important; }
+  .iv-bar { background: #0b2540; color: #f6ecd2; }
 }
 
 /* الشعار المرسوم (SVG): بطاقة سكرية بدل الصورة الكحلية */
 .rn .brand img, .rn .h-logo img { background: #fffdf8; object-fit: contain; }
 .rn .h-logo { background: #fffdf8; }
-.rn .h-logo img, .rn .brand img { border-radius: inherit; }
+
+
+/* ===== عاجي ملكي (العينة أ): ذهب لامع، أطر مزدوجة، عناوين أميري، مربع الشعار الكحلي ===== */
+:root { --iv-foil: linear-gradient(135deg, #f3d98b 0%, #d4a63f 30%, #b98a2b 55%, #e6c46a 78%, #a07a1e 100%); }
+@media screen {
+  h1, h2, h3, [data-slot="card-title"], .rn h1, .rn h2, .rn h3, .rn .h-sec-h h2 { font-family: var(--font-amiri), var(--font-cairo), serif; }
+  h1, h2 { font-weight: 700; }
+
+  /* البطاقات: إطار ذهبي مزدوج */
+  [data-slot="card"] {
+    border: 1px solid #d9c48a;
+    box-shadow: 0 0 0 3px #fffdf8, 0 0 0 4px #e6d6a4, 0 18px 40px -24px #6b4e0f66;
+  }
+  .rn .h-act, .rn .h-svc, .rn .h-cc, .rn .t-card, .rn .t-steps, .rn .ck, .rn .bx {
+    border: 1px solid #d9c48a;
+    box-shadow: 0 0 0 3px #fffdf8, 0 0 0 4px #e6d6a4, 0 18px 40px -24px #6b4e0f66;
+  }
+  .rn .h-act.h-pri { border-color: #8a641055; }
+
+  /* الأزرار */
+  /* الزر الافتراضي: عاجي بإطار ذهبي، وأزرار الإرسال: ذهب لامع */
+  [data-slot="button"][class*="bg-primary"] {
+    background: linear-gradient(180deg, #fffdf8, #f6ecd0); color: #0b2540; border: 1.5px solid #b98a2b;
+    box-shadow: 0 0 0 3px #fffdf8, 0 0 0 4px #e6d6a4, 0 12px 22px -14px #6b4e0f99; font-weight: 700;
+  }
+  [data-slot="button"][class*="bg-primary"]:hover { background: #f3ead4; }
+  [data-slot="button"][type="submit"][class*="bg-primary"], [data-slot="button"][class*="bg-primary"][class*="font-bold"][class*="w-full"] {
+    background: var(--iv-foil); border: 1px solid #8a641044;
+    box-shadow: inset 0 1px 0 #fff8, 0 10px 20px -10px #8a6410cc;
+  }
+  [data-slot="button"][type="submit"][class*="bg-primary"]:hover { filter: brightness(1.06); background: var(--iv-foil); }
+  [data-slot="button"][class*="border"][class*="bg-background"] { background: #fffdf8; color: #0b2540; border: 1.5px solid #b98a2b; }
+  [data-slot="button"][class*="border"][class*="bg-background"]:hover { background: #f3ead4; }
+
+  /* ذهب لامع للأزرار الذهبية (amber/yellow) */
+  :is(button, a)[class*="from-amber"], :is(button, a)[class*="from-yellow"], :is(button, a)[class*="bg-amber"], [data-slot="button"][class*="amber"] {
+    background: var(--iv-foil) !important; color: #0b2540 !important; border: 1px solid #8a641044;
+    box-shadow: inset 0 1px 0 #fff8, 0 10px 20px -10px #8a6410cc;
+  }
+
+  /* مربع الشعار الكحلي */
+  img[src*="logo-tile"] { padding: 0 !important; object-fit: contain; border-radius: 22%; }
+  .rn .brand img, .rn .h-logo img { background: transparent; border: 0; box-shadow: 0 10px 18px -8px #0b2540aa; }
+  .rn .h-logo { background: transparent; border: 0; box-shadow: none; }
+  .rn .h-logo img { border-radius: 30px; }
+  .rn .h-logo::after { border-color: #d4a63f; }
+}
+
+/* أغلفة الشعار: لا قص ولا خلفية، ليظهر المربع الكحلي كاملاً */
+@media screen {
+  :is(div, a, span):not(.h-logo):not(.brand-lockup):has(> img[src*="logo-tile"]) {
+    overflow: visible !important; background: transparent !important; border-radius: 22% !important;
+    box-shadow: 0 12px 22px -12px #0b2540b3 !important; border-color: transparent !important; padding: 0 !important;
+  }
+  :is(div, a, span):not(.h-logo):not(.brand-lockup):has(> img[src*="logo-tile"])::before, :is(div, a, span):not(.h-logo):not(.brand-lockup):has(> img[src*="logo-tile"])::after { display: none; }
+}

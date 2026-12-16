@@ -149,7 +149,7 @@
 .rn .gal figure:hover img{transform:scale(1.08)}
 .rn .gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:34px 18px 16px;background:linear-gradient(transparent,rgba(11,11,13,0.92));font-weight:700}
 .rn /* cta */
-.cta{position:relative;border-radius:34px;padding:56px 44px;overflow:hidden;background:linear-gradient(125deg,#1c1b1f,#2b2a30 60%);border:1px solid rgba(185,138,43,0.3);display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.cta{position:relative;border-radius:34px;padding:56px 44px;overflow:hidden;background:linear-gradient(125deg,#0b2540,#14456b 60%);border:1px solid rgba(185,138,43,0.3);display:flex;gap:28px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .rn .cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(185,138,43,0.4),transparent 65%);top:-160px;inset-inline-start:-80px}
 .rn .cta>*{position:relative}
 .rn .cta h3{font-size:clamp(26px,3.4vw,40px);line-height:1.25;font-weight:900;max-width:560px}
@@ -218,7 +218,7 @@
 .rn .kv div:last-child{border:0}
 .rn .kv span{color:var(--mut)}
 .rn .kv b{text-align:end}
-.rn .help{margin-top:18px;padding:24px;border-radius:24px;background:linear-gradient(135deg,#1c1b1f,#2b2a30);border:1px solid rgba(185,138,43,0.3)}
+.rn .help{margin-top:18px;padding:24px;border-radius:24px;background:linear-gradient(135deg,#0b2540,#14456b);border:1px solid rgba(185,138,43,0.3)}
 .rn .help b{font-size:19px}
 .rn .help p{color:#6b675e;margin:4px 0 16px;font-size:14.5px}
 .rn .help .btn{background:#25D366;color:#053d1c;width:100%;justify-content:center}

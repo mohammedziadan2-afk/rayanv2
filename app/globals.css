@@ -24,8 +24,8 @@
   --card-foreground: #1c1b1f;
   --popover: #fffdf8;
   --popover-foreground: #1c1b1f;
-  --primary: #1c1b1f;
-  --primary-foreground: #ffffff;
+  --primary: #0b2540;
+  --primary-foreground: #f3d98b;
   --secondary: #0a7d41;
   --secondary-foreground: #ffffff;
   --muted: #f3ead4;
@@ -45,8 +45,8 @@
   --radius: 1rem;
   --sidebar: #fffdf8;
   --sidebar-foreground: #1c1b1f;
-  --sidebar-primary: #1c1b1f;
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary: #0b2540;
+  --sidebar-primary-foreground: #f3d98b;
   --sidebar-accent: #f3ead4;
   --sidebar-accent-foreground: #1c1b1f;
   --sidebar-border: #e8dfc9;
@@ -91,6 +91,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: var(--font-cairo);
+  --font-heading: var(--font-amiri);
 }
 
 @layer base {

@@ -1,5 +1,5 @@
 @layer components {
-.rn.h-page{--bg:#faf6ec;--bg2:#f3ead4;--surface:#fffdf8;--text:#1c1b1f;--muted:#6b675e;--line:#e8dfc9;--gold:#b98a2b;--gold-soft:#8a6410;--gold-ink:#1c1b1f;--steel:#1c1b1f;--steel-deep:#2b2a30;--cyan:#0a7d41;--r:20px;--pad:24px;--sec:80px;--ic:48px;color:var(--text);overflow-x:clip}
+.rn.h-page{--bg:#faf6ec;--bg2:#f3ead4;--surface:#fffdf8;--text:#1c1b1f;--muted:#6b675e;--line:#e8dfc9;--gold:#b98a2b;--gold-soft:#8a6410;--gold-ink:#1c1b1f;--steel:#0b2540;--steel-deep:#14456b;--cyan:#0a7d41;--r:20px;--pad:24px;--sec:80px;--ic:48px;color:var(--text);overflow-x:clip}
 .rn.h-page .i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rn.h-page h1,.rn.h-page h2,.rn.h-page h3,.rn.h-page h4{text-wrap:balance}
 .rn .h-news{display:block}.rn .h-news>div{width:100%}

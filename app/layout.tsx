@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
-import { Cairo } from "next/font/google"
+import { Cairo, Amiri } from "next/font/google"
 // import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { Toaster } from "sonner"
@@ -10,6 +10,13 @@ import { VisitorTracker } from "@/components/visitor-tracker"
 import "./globals.css"
 import "./theme-remap.css"
 import "./ivory.css"
+
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-amiri",
+  display: "swap",
+})
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -103,7 +110,7 @@ export default function RootLayout({
         <link rel="canonical" href="https://yourwebsite.com" />
       </head>
       <body
-        className={`font-sans ${cairo.variable} antialiased bg-background text-foreground overflow-x-hidden`}
+        className={`font-sans ${cairo.variable} ${amiri.variable} antialiased bg-background text-foreground overflow-x-hidden`}
       >
         <AuthProvider>
           <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>

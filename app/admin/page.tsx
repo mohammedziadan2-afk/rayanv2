@@ -274,7 +274,7 @@ export default function AdminPage() {
 
           {/* Gold Analysis Button */}
           <Link href="/admin/gold-analysis" className="block">
-            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#1c1b1f] to-[#2b2a30] hover:from-[#2b2a30] hover:to-[#2b2a30] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#0b2540] to-[#14456b] hover:from-[#14456b] hover:to-[#14456b] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
                   <div className="p-3 bg-white/20 rounded-xl">
@@ -292,7 +292,7 @@ export default function AdminPage() {
 
           {/* Website Stats Button */}
           <Link href="/admin/website-stats" className="block">
-            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#1c1b1f] to-[#2b2a30] hover:from-[#2b2a30] hover:to-[#2b2a30] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#0b2540] to-[#14456b] hover:from-[#14456b] hover:to-[#14456b] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
                   <div className="p-3 bg-white/20 rounded-xl">
@@ -335,7 +335,7 @@ export default function AdminPage() {
           
           {/* Subscribers Card - Like Gold Market */}
           <Link href="/admin/subscribers" className="block">
-            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#1c1b1f] to-[#2b2a30] hover:from-[#2b2a30] hover:to-[#2b2a30] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#0b2540] to-[#14456b] hover:from-[#14456b] hover:to-[#14456b] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
                   <div className="p-3 bg-white/20 rounded-xl">
@@ -353,7 +353,7 @@ export default function AdminPage() {
 
           {/* Merchant warehouse receipts awaiting approval */}
           <Link href="/admin/warehouse-receipts" className="block">
-            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#1c1b1f] to-[#2b2a30] hover:from-[#2b2a30] hover:to-[#2b2a30] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
+            <div className="relative w-full p-4 rounded-xl bg-gradient-to-r from-[#0b2540] to-[#14456b] hover:from-[#14456b] hover:to-[#14456b] border border-white/15 transition-all duration-300 shadow-lg hover:shadow-xl">
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
                   <div className="p-3 bg-white/20 rounded-xl">
