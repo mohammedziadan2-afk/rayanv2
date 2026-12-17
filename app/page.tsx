@@ -28,7 +28,7 @@ import { SiteNav } from "@/components/rayan/site-nav"
 import { SiteFooter } from "@/components/rayan/site-footer"
 import { ShippingMap } from "@/components/rayan/shipping-map"
 import { HeroScene } from "@/components/rayan/hero-scene"
-import { IllBox, IllExpress, IllOil, IllPin, IllShield, IllShop, TruckMini } from "@/components/rayan/illustrations"
+import { IllBox, IllExpress, IllOil, IllPin, IllShield, IllShop } from "@/components/rayan/illustrations"
 import { FacebookIcon, WhatsAppIcon } from "@/components/rayan/icons"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
@@ -45,13 +45,6 @@ const bentoItems = [
   { title: "نقل الزيت", text: "نقل متخصص لزيت الزيتون بعناية فائقة مع ضمان الجودة.", cls: "dark", art: <IllOil /> },
   { title: "خدمة التجار", text: "باقات خاصة للتجار وأصحاب المتاجر بأسعار تنافسية.", cls: "", art: <IllShop /> },
   { title: "تغليف آمن", text: "تغليف احترافي للبضائع الحساسة لضمان وصولها بحالة ممتازة.", cls: "wide", art: <IllShield /> },
-]
-
-const steps = [
-  { title: "سلّمنا الشحنة", text: "سلّم طردك لفرعنا أو اطلب استلامه." },
-  { title: "نغلّف ونسجّل", text: "تغليف احترافي ورقم تتبع لشحنتك." },
-  { title: "في الطريق", text: "تتحرك الشحنة وتتابعها لحظة بلحظة." },
-  { title: "تصل بأمان", text: "تُسلَّم للمستلم في وجهتها بأمان." },
 ]
 
 const reasons = [
@@ -218,30 +211,6 @@ export default function LandingPage() {
                   {c.art}
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* كيف نعمل */}
-        <section className="h-sec h-band">
-          <div className="h-in">
-            <div className="h-sec-h">
-              <div>
-                <span className="h-eyebrow">كيف نعمل</span>
-                <h2>من يدك إلى يد المستلم في أربع خطوات</h2>
-              </div>
-            </div>
-            <div className="b1-jr b1-rv">
-              <div className="rail" />
-              <div className="fill" />
-              <TruckMini />
-              {steps.map((st, i) => (
-                <div key={st.title} className="b1-js">
-                  <span className="n">{i + 1}</span>
-                  <h4>{st.title}</h4>
-                  <p>{st.text}</p>
                 </div>
               ))}
             </div>
