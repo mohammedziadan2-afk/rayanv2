@@ -1,0 +1,102 @@
+/* ===== ثيم زجاجي: أسطح شفافة مموّهة فوق خلفية متدرجة، أزرار لامعة بارزة ===== */
+@media screen {
+  :root {
+    --gl-bg: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.30));
+    --gl-border: 1px solid rgba(255,255,255,.78);
+    --gl-shadow: 0 12px 36px -14px rgba(11,37,64,.28), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.25);
+    --gl-blur: blur(18px) saturate(1.5);
+  }
+  body {
+    background-color: #f5eed9;
+    background-image:
+      radial-gradient(760px 520px at 88% -4%, rgba(243,217,139,.75), transparent 62%),
+      radial-gradient(700px 560px at -4% 38%, rgba(120,170,220,.42), transparent 62%),
+      radial-gradient(640px 520px at 104% 82%, rgba(185,138,43,.30), transparent 62%),
+      radial-gradient(560px 460px at 8% 100%, rgba(10,125,65,.16), transparent 62%);
+    background-attachment: fixed;
+  }
+  .rn.h-page { background: transparent; }
+  .rn .h-hero, .rn .h-hero.b1-hero { background: transparent; border-bottom: 0; }
+  .rn .h-band { background: rgba(255,255,255,.22); border-block: 1px solid rgba(255,255,255,.55); }
+
+  /* الأسطح الزجاجية */
+  [data-slot="card"]:not([class*="bg-"]),
+  .rn .h-svc, .rn .h-cc, .rn .t-card, .rn .t-steps, .rn .ck, .rn .bx, .rn .h-pt,
+  .b1-card:not(.dark), .b1-js, .rn .h-mapcard, .rn .h-search, .rn .nav .in, .b1-kick, .b1-chip,
+  .rn .h-trust span {
+    background: var(--gl-bg) !important; -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+    border: var(--gl-border) !important; box-shadow: var(--gl-shadow) !important;
+  }
+  .rn .h-mappanel { background: rgba(255,255,255,.28); }
+  .rn .h-mapview { background: radial-gradient(420px 340px at 40% 40%, rgba(243,217,139,.35), transparent 70%); }
+  .rn .h-trust span { padding: 6px 12px; border-radius: 99px; }
+  .b1-card.dark, .rn .h-cta, .rn .h-why .h-badge {
+    background: linear-gradient(145deg, rgba(20,69,107,.82), rgba(11,37,64,.86)) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.22) !important; box-shadow: 0 16px 40px -16px rgba(11,37,64,.6), inset 0 1px 0 rgba(255,255,255,.28) !important;
+  }
+  .iv-marquee { background: rgba(11,37,64,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-block: 1px solid rgba(255,255,255,.25); }
+  .b1-scene { box-shadow: 0 30px 60px -28px rgba(11,37,64,.6), inset 0 1px 0 rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.3); }
+  .b1-tabbar { background: rgba(255,253,248,.72) !important; -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); border-top: 1px solid rgba(255,255,255,.8); }
+  .rn .nav .in { border-radius: 22px; }
+
+  /* الأزرار: لامعة وبارزة */
+  .rn .btn, .rn .btn-gold, .rn .btn-ghost, .rn .h-search button, .hdr-actions a,
+  [data-slot="button"][class*="bg-primary"], [data-slot="button"][type="submit"] {
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(240,222,170,.8)) !important; color: #0b2540 !important;
+    border: 1.5px solid #c9ae66 !important; box-shadow: 0 3px 0 #b89a4c, 0 12px 20px -10px rgba(107,78,15,.6), inset 0 1px 0 #fff !important;
+  }
+  .rn .btn:active, .rn .h-search button:active { transform: translateY(3px); box-shadow: 0 0 0 #b89a4c, 0 4px 8px -4px rgba(107,78,15,.5), inset 0 1px 0 #fff !important; }
+
+  /* الأزرار الأربعة في الرئيسية: واضحة أنها أزرار */
+  .rn .h-acts .h-act, .rn .h-acts .h-news .h-act {
+    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(245,229,178,.88) 100%) !important; border: 2px solid #c9ae66 !important; border-radius: 20px;
+    box-shadow: 0 6px 0 #b89a4c, 0 18px 26px -12px rgba(107,78,15,.6), inset 0 1px 0 #fff !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .rn .h-acts .h-act:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #b89a4c, 0 24px 30px -12px rgba(107,78,15,.6), inset 0 1px 0 #fff !important; }
+  .rn .h-acts .h-act:active { transform: translateY(5px); box-shadow: 0 1px 0 #b89a4c, 0 6px 10px -6px rgba(107,78,15,.5), inset 0 1px 0 #fff !important; }
+  .rn .h-acts .h-act b { font-size: 17px; color: #0b2540; }
+  .rn .h-acts .h-go { display: grid !important; place-items: center; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: linear-gradient(145deg, #14456b, #0b2540); color: #f3d98b !important; flex: none; box-shadow: 0 4px 8px -3px #0b2540aa; margin-inline-start: auto; }
+  .rn .b1-hero .h-acts { margin-top: 34px; gap: 18px; }
+
+  /* الخريطة التفاعلية في الواجهة */
+  .rn .b1-hero > .h-in.b1-grid { grid-template-columns: .95fr 1.25fr; align-items: stretch; }
+  .b1-heromap { min-width: 0; }
+  .b1-heromap .h-mapcard { grid-template-columns: 1fr 1fr; height: 100%; }
+  .b1-heromap .h-mappanel { padding: 14px; gap: 10px; }
+  .b1-heromap .h-mapview { padding: 8px; }
+  .b1-heromap .h-mapview svg { max-height: 380px; }
+  .b1-heromap .h-chip { padding: 4px 10px; font-size: 12.5px; }
+  .b1-heromap .h-mp-top b { font-size: 16px; } .b1-heromap .h-hint, .b1-heromap .h-stages { display: none; }
+  .b1-heromap .h-grp h4 { font-size: 12px; margin-bottom: 5px; } .b1-heromap .h-chips { gap: 5px; }
+
+  /* قسم شبكة التوصيل */
+  .b1-netsec { padding-block: 28px 0; }
+  .b1-net { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+  .b1-net-t h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; color: #0b2540; margin: 4px 0 8px; }
+  .b1-net-t p { color: #6b675e; max-width: 420px; }
+  .b1-net .b1-scene { max-height: 340px; }
+}
+@media screen and (max-width: 820px) {
+  .rn .b1-hero > .h-in.b1-grid { grid-template-columns: 1fr; }
+  .b1-heromap .h-mapcard { grid-template-columns: 1fr; }
+  .b1-heromap .h-mapview svg { max-height: 240px; }
+  .rn .b1-hero .h-acts { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .rn .h-acts > .h-act, .rn .h-acts .h-news .h-act { flex-direction: row !important; align-items: center; gap: 8px; padding: 10px 10px 10px 8px; }
+  .rn .h-acts .h-ic { --ic: 34px; font-size: 17px; flex: none; }
+  .rn .h-acts .h-act b { font-size: 14.5px; }
+  .rn .h-acts .h-go { width: 26px; height: 26px; padding: 6px; }
+  .b1-net { grid-template-columns: 1fr; gap: 14px; } .b1-net-t p { display: none; } .b1-net .b1-scene { max-height: 250px; }
+}
+@media screen and (max-width: 820px) {
+  .b1-heromap .h-mapview svg { max-height: 210px; }
+  .b1-heromap .h-mappanel { gap: 8px; padding: 12px; }
+  .b1-heromap .h-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+  .b1-heromap .h-chip { white-space: nowrap; flex: none; }
+  .b1-heromap .h-swap { display: none; }
+}
+@media screen and (max-width: 820px) {
+  .b1-heromap .h-mapcard { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .b1-heromap .h-mappanel, .b1-heromap .h-mapview { min-width: 0; }
+  .rn .b1-hero > .h-in.b1-grid { grid-template-columns: minmax(0, 1fr); }
+}

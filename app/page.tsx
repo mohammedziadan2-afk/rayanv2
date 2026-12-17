@@ -121,7 +121,7 @@ export default function LandingPage() {
                 <span><Headset className="i" /> دعم متواصل</span>
               </div>
             </div>
-            <HeroScene />
+            <div className="b1-heromap"><ShippingMap /></div>
           </div>
 
           <div className="h-in">
@@ -181,9 +181,15 @@ export default function LandingPage() {
         </div>
 
         {/* الخريطة التفاعلية */}
-        <section className="h-mapsec">
-          <div className="h-in">
-            <ShippingMap />
+        {/* شبكة التوصيل المتحركة */}
+        <section className="h-mapsec b1-netsec">
+          <div className="h-in b1-net">
+            <div className="b1-net-t">
+              <span className="h-eyebrow">شبكة التوصيل</span>
+              <h2>شاحناتنا تربط الأردن وفلسطين كل يوم</h2>
+              <p>مسارات منتظمة بين المدن الرئيسية، وكل شحنة تُتابَع من الاستلام حتى التسليم.</p>
+            </div>
+            <HeroScene />
           </div>
         </section>
 

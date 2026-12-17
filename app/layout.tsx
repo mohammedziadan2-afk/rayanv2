@@ -13,6 +13,7 @@ import "./globals.css"
 import "./theme-remap.css"
 import "./ivory.css"
 import "./basic1.css"
+import "./glass.css"
 
 const cairo = Cairo({
   subsets: ["arabic"],
