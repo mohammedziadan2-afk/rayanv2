@@ -56,13 +56,6 @@ const reasons = [
   { icon: Star, title: "خبرة طويلة", text: "سنوات من الخبرة في مجال الشحن الدولي والتوصيل المحلي." },
 ]
 
-const photos = [
-  { src: "store", cap: "فرعنا في عمّان" },
-  { src: "van", cap: "أسطول التوصيل" },
-  { src: "trucks", cap: "الشحن البري" },
-  { src: "bags", cap: "حقائب المسافرين" },
-]
-
 export default function LandingPage() {
   const router = useRouter()
   const [trackNo, setTrackNo] = useState("")
@@ -242,27 +235,6 @@ export default function LandingPage() {
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* من أعمالنا */}
-        <section className="h-sec h-band">
-          <div className="h-in">
-            <div className="h-sec-h">
-              <div>
-                <span className="h-eyebrow">من أعمالنا</span>
-                <h2>من داخل مؤسستنا</h2>
-              </div>
-            </div>
-            <div className="h-photos">
-              {photos.map((p) => (
-                <figure key={p.src}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/images/home/${p.src}.jpg`} alt={p.cap} loading="lazy" />
-                  <figcaption>{p.cap}</figcaption>
-                </figure>
-              ))}
             </div>
           </div>
         </section>
