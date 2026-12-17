@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Search, Store } from "lucide-react"
+import { MobileTabbar, RayanFx } from "@/components/rayan/rayan-fx"
 
 const links = [
   { href: "/", label: "الرئيسية", key: "home" },
@@ -17,6 +18,9 @@ export function SiteNav({ active }: { active: "home" | "tracking" }) {
   const [open, setOpen] = useState(false)
 
   return (
+    <>
+    <RayanFx />
+    <MobileTabbar />
     <header className="nav">
       <div className="in">
         <Link className="brand" href="/">
@@ -50,5 +54,6 @@ export function SiteNav({ active }: { active: "home" | "tracking" }) {
         </button>
       </div>
     </header>
+    </>
   )
 }

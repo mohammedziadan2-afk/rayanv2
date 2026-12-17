@@ -27,6 +27,8 @@ import { NewsFloatingBubbles } from "@/components/news-floating-bubbles"
 import { SiteNav } from "@/components/rayan/site-nav"
 import { SiteFooter } from "@/components/rayan/site-footer"
 import { ShippingMap } from "@/components/rayan/shipping-map"
+import { HeroScene } from "@/components/rayan/hero-scene"
+import { IllBox, IllExpress, IllOil, IllPin, IllShield, IllShop, TruckMini } from "@/components/rayan/illustrations"
 import { FacebookIcon, WhatsAppIcon } from "@/components/rayan/icons"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
@@ -36,13 +38,13 @@ import "./home.css"
 const WHATSAPP_URL = "https://wa.me/message/NBC72SUIIZ5PH1"
 const FACEBOOK_URL = "https://www.facebook.com/share/g/1EFavPxvik/?mibextid=wwXIfr"
 
-const services = [
-  { icon: Package, title: "شحن الطرود", text: "نقل جميع أنواع الطرود والبضائع من فلسطين إلى الأردن بأمان تام." },
-  { icon: Truck, title: "توصيل سريع", text: "خدمة التوصيل السريع لجميع المدن الأردنية خلال أيام معدودة." },
-  { icon: Search, title: "تتبع الشحنات", text: "نظام تتبع متطور لمتابعة شحنتك لحظة بلحظة حتى وصولها." },
-  { icon: Droplets, title: "نقل الزيت", text: "خدمة متخصصة لنقل زيت الزيتون بعناية فائقة مع ضمان الجودة." },
-  { icon: ShoppingBag, title: "خدمة التجار", text: "باقات خاصة للتجار وأصحاب المتاجر مع أسعار تنافسية." },
-  { icon: ShieldCheck, title: "تغليف آمن", text: "تغليف احترافي للبضائع الحساسة لضمان وصولها بحالة ممتازة." },
+const bentoItems = [
+  { title: "شحن الطرود", text: "نقل جميع أنواع الطرود والبضائع من فلسطين إلى الأردن بأمان تام.", cls: "big dark", art: <IllBox /> },
+  { title: "توصيل سريع", text: "التوصيل السريع لجميع المدن الأردنية خلال أيام معدودة.", cls: "", art: <IllExpress /> },
+  { title: "تتبع الشحنات", text: "تابع شحنتك لحظة بلحظة حتى وصولها.", cls: "", art: <IllPin /> },
+  { title: "نقل الزيت", text: "نقل متخصص لزيت الزيتون بعناية فائقة مع ضمان الجودة.", cls: "dark", art: <IllOil /> },
+  { title: "خدمة التجار", text: "باقات خاصة للتجار وأصحاب المتاجر بأسعار تنافسية.", cls: "", art: <IllShop /> },
+  { title: "تغليف آمن", text: "تغليف احترافي للبضائع الحساسة لضمان وصولها بحالة ممتازة.", cls: "wide", art: <IllShield /> },
 ]
 
 const steps = [
@@ -85,45 +87,58 @@ export default function LandingPage() {
 
       <main>
         {/* الواجهة: الشعار، اسم المؤسسة، بحث التتبع، ثم الاختصارات */}
-        <section className="h-hero">
+        <section className="h-hero b1-hero">
+          <div className="h-in b1-grid">
+            <div className="b1-copy">
+              <span className="b1-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/logo-tile.svg" alt="شعار الريان" />
+              </span>
+              <div className="b1-kick"><i />مؤسسة الريان واريان للشحن والتوصيل</div>
+              <h1>
+                نوصّل{" "}
+                <span className="b1-rot">
+                  <span>طرودك</span>
+                  <span>بضائعك</span>
+                  <span>طلباتك</span>
+                  <span>طرودك</span>
+                </span>
+                <br />
+                بأمان وسرعة
+              </h1>
+              <p className="h-lead">خدمة توصيل الطرود والشحنات من فلسطين إلى الأردن بأسعار منافسة وسرعة عالية</p>
+
+              <form
+                className="h-search"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const n = trackNo.trim()
+                  router.push(n ? `/track-shipment?n=${encodeURIComponent(n)}` : "/track-shipment")
+                }}
+              >
+                <Search className="i" />
+                <input
+                  id="home-track"
+                  value={trackNo}
+                  onChange={(e) => setTrackNo(e.target.value)}
+                  placeholder="رقم الشحنة"
+                  inputMode="text"
+                  autoComplete="off"
+                />
+                <button type="submit">تتبع</button>
+              </form>
+
+              <div className="h-trust">
+                <span><ShieldCheck className="i" /> تغليف آمن</span>
+                <span><Clock className="i" /> تتبع مباشر</span>
+                <span><Truck className="i" /> توصيل سريع</span>
+                <span><Headset className="i" /> دعم متواصل</span>
+              </div>
+            </div>
+            <HeroScene />
+          </div>
+
           <div className="h-in">
-            <div className="h-logo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-tile.svg" alt="شعار الريان" />
-            </div>
-            <h1>
-              <span>مؤسسة الريان واريان</span>
-              <span className="gold">للشحن والتوصيل</span>
-            </h1>
-            <p className="h-lead">خدمة توصيل الطرود والشحنات من فلسطين إلى الأردن بأسعار منافسة وسرعة عالية</p>
-
-            <form
-              className="h-search"
-              onSubmit={(e) => {
-                e.preventDefault()
-                const n = trackNo.trim()
-                router.push(n ? `/track-shipment?n=${encodeURIComponent(n)}` : "/track-shipment")
-              }}
-            >
-              <Search className="i" />
-              <input
-                id="home-track"
-                value={trackNo}
-                onChange={(e) => setTrackNo(e.target.value)}
-                placeholder="رقم الشحنة"
-                inputMode="text"
-                autoComplete="off"
-              />
-              <button type="submit">تتبع</button>
-            </form>
-
-            <div className="h-trust">
-              <span><ShieldCheck className="i" /> تغليف آمن</span>
-              <span><Clock className="i" /> تتبع مباشر</span>
-              <span><Truck className="i" /> توصيل سريع</span>
-              <span><Headset className="i" /> دعم متواصل</span>
-            </div>
-
             <div className="h-acts">
               <Link href="/subscriber-login" className="h-act">
                 <div className="h-ic"><Users className="i" /></div>
@@ -196,12 +211,13 @@ export default function LandingPage() {
               </div>
               <p>من الطرد الصغير إلى البضائع التجارية، نتولى الأمر من الاستلام حتى التسليم.</p>
             </div>
-            <div className="h-grid3">
-              {services.map((s) => (
-                <div key={s.title} className="h-svc">
-                  <div className="h-ic"><s.icon className="i" /></div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
+            <div className="b1-bento">
+              {bentoItems.map((c) => (
+                <div key={c.title} data-spot className={`b1-card ${c.cls}`}>
+                  <span className="go">←</span>
+                  {c.art}
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
                 </div>
               ))}
             </div>
@@ -217,12 +233,15 @@ export default function LandingPage() {
                 <h2>من يدك إلى يد المستلم في أربع خطوات</h2>
               </div>
             </div>
-            <div className="h-steps">
-              {steps.map((s, i) => (
-                <div key={s.title} className="h-step">
-                  <div className="h-num">{i + 1}</div>
-                  <h4>{s.title}</h4>
-                  <p>{s.text}</p>
+            <div className="b1-jr b1-rv">
+              <div className="rail" />
+              <div className="fill" />
+              <TruckMini />
+              {steps.map((st, i) => (
+                <div key={st.title} className="b1-js">
+                  <span className="n">{i + 1}</span>
+                  <h4>{st.title}</h4>
+                  <p>{st.text}</p>
                 </div>
               ))}
             </div>

@@ -7,10 +7,12 @@ import { Suspense } from "react"
 import { Toaster } from "sonner"
 import { AuthProvider } from "@/components/auth-provider"
 import { VisitorTracker } from "@/components/visitor-tracker"
+import { PageMotion } from "@/components/page-motion"
 import { HeaderActions } from "@/components/header-actions"
 import "./globals.css"
 import "./theme-remap.css"
 import "./ivory.css"
+import "./basic1.css"
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -111,6 +113,7 @@ export default function RootLayout({
         </AuthProvider>
         <VisitorTracker />
         <HeaderActions />
+        <PageMotion />
         <Toaster position="top-center" richColors theme="dark" />
         {/* <Analytics /> */}
         <Script
