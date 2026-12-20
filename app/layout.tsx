@@ -14,6 +14,7 @@ import "./theme-remap.css"
 import "./ivory.css"
 import "./basic1.css"
 import "./glass.css"
+import "./flat.css"
 
 const cairo = Cairo({
   subsets: ["arabic"],

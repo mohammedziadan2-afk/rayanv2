@@ -1,0 +1,66 @@
+/* ===== أزرار فلات ناعمة: بلا بروز ولا ظلال ثقيلة، ألوان هادئة وزوايا مدورة ===== */
+@media screen {
+  :root {
+    --fl-soft: #f6ecd2;        /* عاجي دافئ ناعم */
+    --fl-soft-hover: #f0e2b9;
+    --fl-edge: #ecdfbb;
+    --fl-paper: #fffdf8;
+    --fl-navy: #0b2540;
+  }
+
+  /* الأزرار الأساسية بكل أنواعها: عاجي ناعم مسطّح */
+  html .rn .btn, html .rn .btn-gold, html .rn .btn-ghost, html .rn .h-search button, html .hdr-actions a,
+  html [data-slot="button"][class*="bg-primary"], html [data-slot="button"][type="submit"],
+  html :is(button, a)[class*="from-amber"], html :is(button, a)[class*="from-yellow"], html :is(button, a)[class*="bg-amber"] {
+    background: var(--fl-soft) !important; background-image: none !important; color: var(--fl-navy) !important;
+    border: 1px solid var(--fl-edge) !important; box-shadow: none !important; border-radius: 14px; font-weight: 700;
+    transition: background-color .2s, transform .15s, border-color .2s;
+  }
+  html .rn .btn:hover, html .rn .btn-gold:hover, html .rn .btn-ghost:hover, html .rn .h-search button:hover, html .hdr-actions a:hover,
+  html [data-slot="button"][class*="bg-primary"]:hover, html [data-slot="button"][type="submit"]:hover,
+  html :is(button, a)[class*="from-amber"]:hover, html :is(button, a)[class*="bg-amber"]:hover {
+    background: var(--fl-soft-hover) !important; border-color: #e3d2a0 !important; transform: none; box-shadow: none !important;
+  }
+  html .rn .btn:active, html .rn .h-search button:active, html [data-slot="button"]:active { transform: scale(.98); box-shadow: none !important; }
+
+  /* الأزرار الثانوية (outline / ghost) */
+  html [data-slot="button"][class*="border"][class*="bg-background"], html [data-slot="button"][class*="variant-outline"] {
+    background: var(--fl-paper) !important; color: var(--fl-navy) !important; border: 1px solid #eadfc4 !important; box-shadow: none !important; border-radius: 14px;
+  }
+  html [data-slot="button"][class*="border"][class*="bg-background"]:hover { background: #f8f1df !important; }
+
+  /* أزرار الحذف: أحمر ناعم بدل الصلب */
+  html [data-slot="button"][class*="bg-destructive"] {
+    background: #fbe7ea !important; color: #b50d28 !important; border: 1px solid #f4cdd3 !important; box-shadow: none !important; border-radius: 14px;
+  }
+  html [data-slot="button"][class*="bg-destructive"]:hover { background: #f8d9de !important; }
+
+  /* أي زر/رابط متدرج الألوان: لون واحد مسطّح بدل التدرج */
+  html [data-slot="button"][class*="from-"]:not([class*="from-amber"]):not([class*="from-yellow"]), html button[class*="from-"]:not([class*="from-amber"]):not([class*="from-yellow"]),
+  html a[class*="bg-gradient"][class*="from-"] {
+    background-image: none !important; background-color: var(--tw-gradient-from, #14456b) !important; box-shadow: none !important; border-radius: 14px;
+  }
+
+  /* إزالة ظلال الأزرار عامة */
+  html [data-slot="button"], html button[class*="shadow"], html a[class*="shadow"][class*="rounded"] { box-shadow: none !important; }
+
+  /* الأزرار الأربعة في الرئيسية: مسطحة ناعمة */
+  html .rn .h-acts .h-act, html .rn .h-acts .h-news .h-act {
+    background: rgba(255,253,248,.78) !important; border: 1px solid #ecdfbb !important; border-radius: 20px; box-shadow: none !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  html .rn .h-acts .h-act:hover { background: #fffdf8 !important; border-color: #e0cd96 !important; transform: translateY(-2px); box-shadow: none !important; }
+  html .rn .h-acts .h-act:active { transform: scale(.98); box-shadow: none !important; }
+  html .rn .h-acts .h-go { background: var(--fl-soft); color: var(--fl-navy) !important; box-shadow: none; }
+  html .rn .h-acts .h-ic, html .rn .h-act .h-ic { box-shadow: none; }
+
+  /* دوائر الأسهم داخل بطاقات الخدمات */
+  html .b1-card .go { background: var(--fl-soft); border: 0; box-shadow: none; }
+  html .b1-card:hover .go { background: var(--fl-navy); color: #f3d98b; }
+  html .b1-card.dark .go { background: rgba(255,255,255,.9); }
+
+  /* الشريط السفلي للموبايل: زر الوسط مسطّح */
+  html .b1-tabbar a.main svg { box-shadow: 0 0 0 4px #fffdf8; background: linear-gradient(145deg, #14456b, #0b2540); }
+  html .rn .nav .btn { border-radius: 14px; }
+  html .rn .wa { box-shadow: none; }
+}
