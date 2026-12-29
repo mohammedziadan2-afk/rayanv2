@@ -390,7 +390,7 @@ export async function getDriverSessions(driverId: string) {
       FROM driver_sessions ds
       LEFT JOIN trips t ON ds.trip_id = t.id
       WHERE ds.driver_id = ${driverId}
-      ORDER BY ds.session_date DESC
+      ORDER BY ds.session_date DESC, ds.id DESC
     `
 
     const result = sessions || []

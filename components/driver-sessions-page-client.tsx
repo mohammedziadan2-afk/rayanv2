@@ -57,8 +57,17 @@ export function DriverSessionsPageClient({ driverId }: DriverSessionsPageClientP
     
     // ترتيب من الأحدث للأقدم
     return Object.entries(groups)
-      .sort(([a], [b]) => b.localeCompare(a))
-      .map(([key, value]) => ({ key, ...value }))
+      .sort(([, a], [, b]) => b.year - a.year || b.month - a.month)
+      .map(([key, value]) => ({
+        key,
+        ...value,
+        // داخل الشهر: الأحدث أولاً (بالتاريخ ثم رقم الجلسة)
+        sessions: [...value.sessions].sort(
+          (x: any, y: any) =>
+            new Date(y.session_date).getTime() - new Date(x.session_date).getTime() ||
+            Number(y.session_number) - Number(x.session_number),
+        ),
+      }))
   }, [sessions])
 
   // الشهر الحالي مفتوح افتراضياً
