@@ -870,3 +870,32 @@ export async function getShipmentsByTripId(tripId: string) {
     return []
   }
 }
+
+// جلسة السائق التي ينتمي إليها كل طرد في الرحلة (للعرض فقط)
+export async function getTripShipmentSessions(tripId: string) {
+  try {
+    const trip = await sql`SELECT shipment_ids FROM trips WHERE id = ${tripId} LIMIT 1`
+    const raw = trip?.[0]?.shipment_ids
+    if (!raw) return {}
+    const ids = (Array.isArray(raw) ? raw : [raw])
+      .map((id: any) => parseInt(id, 10))
+      .filter((id: number) => !isNaN(id))
+    if (ids.length === 0) return {}
+
+    const rows = await sql`
+      SELECT dt.shipment_id, dt.status, ds.id AS session_id, ds.session_number, ds.session_date,
+             d.id AS driver_id, d.name AS driver_name
+      FROM driver_tasks dt
+      JOIN driver_sessions ds ON ds.id = dt.session_id
+      JOIN drivers d ON d.id = ds.driver_id
+      WHERE dt.shipment_id = ANY(${ids}::int[])
+      ORDER BY ds.session_date DESC, ds.id DESC
+    `
+    const map: Record<string, any[]> = {}
+    for (const r of rows) (map[String(r.shipment_id)] ||= []).push(r)
+    return map
+  } catch (error) {
+    console.error("Error fetching trip shipment sessions:", error)
+    return {}
+  }
+}

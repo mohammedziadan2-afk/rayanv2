@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Eye, Printer, Pencil, Trash2, Package, Calculator, Tag, FileText, DollarSign } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
-import { getTrips, deleteTrip, updateTrip, type Trip } from "@/app/actions/trips"
+import { getTrips, deleteTrip, updateTrip, getTripShipmentSessions, type Trip } from "@/app/actions/trips"
 import { getAllShipments, getShipmentById } from "@/app/actions/shipments"
 import {
   AlertDialog,
@@ -117,8 +117,12 @@ export default function TripsTablePage() {
     return (notes.tobacco_revenue || 0) + (notes.other_revenue || 0)
   }
 
+  const [shipmentSessions, setShipmentSessions] = useState<Record<string, any[]> | null>(null)
+
   const handleViewDetails = (trip: Trip) => {
     setSelectedTrip(trip)
+    setShipmentSessions(null)
+    getTripShipmentSessions(String(trip.id)).then(setShipmentSessions)
     setDetailsDialogOpen(true)
   }
 
@@ -907,6 +911,7 @@ export default function TripsTablePage() {
                       <TableHead>المرسل</TableHead>
                       <TableHead>المستلم</TableHead>
                       <TableHead>المبلغ</TableHead>
+                      <TableHead>جلسة السائق</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -916,6 +921,24 @@ export default function TripsTablePage() {
                         <TableCell>{shipment.sender_name}</TableCell>
                         <TableCell>{shipment.receiver_name}</TableCell>
                         <TableCell>{shipment.amount} د.أ</TableCell>
+                        <TableCell>
+                          {shipmentSessions === null ? (
+                            <span className="text-muted-foreground text-xs">...</span>
+                          ) : (shipmentSessions[String(shipment.id)] || []).length === 0 ? (
+                            <span className="text-muted-foreground text-xs">غير موزّع على سائق</span>
+                          ) : (
+                            (shipmentSessions[String(shipment.id)] || []).map((t: any, i: number) => (
+                              <a
+                                key={i}
+                                href={`/drivers/${t.driver_id}/sessions/${t.session_id}`}
+                                className="block text-sm underline underline-offset-2"
+                              >
+                                {t.driver_name} · جلسة #{t.session_number}
+                                {t.session_date ? ` · ${new Date(t.session_date).toLocaleDateString("ar-JO")}` : ""}
+                              </a>
+                            ))
+                          )}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
