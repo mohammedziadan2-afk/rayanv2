@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { WizardSteps } from "@/components/wizard-steps"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -128,12 +129,17 @@ export function AddInventoryDialog({ open, onOpenChange, onInventoryAdded }: Add
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl max-h-[92vh]">
         <DialogHeader>
           <DialogTitle className="text-2xl">إضافة مخزون جديد</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <WizardSteps
+          steps={[
+            {
+              title: "بيانات المخزون",
+              validate: () => (!inventoryName.trim() ? "الرجاء إدخال اسم المخزون" : !selectedShipment ? "الرجاء اختيار الشحنة" : null),
+              content: (
           <div className="grid gap-4">
             <div>
               <Label htmlFor="inventoryName">اسم المخزون</Label>
@@ -162,7 +168,12 @@ export function AddInventoryDialog({ open, onOpenChange, onInventoryAdded }: Add
             </div>
           </div>
 
-          <div className="space-y-4">
+              ),
+            },
+            {
+              title: "الأصناف والحفظ",
+              content: (
+          <div className="space-y-4 max-h-[46vh] overflow-y-auto pe-1">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">الأصناف</h3>
               <Button type="button" variant="outline" size="sm" onClick={addItem} className="gap-2 bg-transparent">
@@ -246,15 +257,15 @@ export function AddInventoryDialog({ open, onOpenChange, onInventoryAdded }: Add
             ))}
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isLoading}>
-              إلغاء
-            </Button>
-            <Button onClick={handleSubmit} disabled={isLoading} className="gradient-primary">
-              {isLoading ? "جاري الحفظ..." : "حفظ المخزون"}
-            </Button>
-          </div>
-        </div>
+              ),
+            },
+          ]}
+          onFinish={() => handleSubmit()}
+          onError={(m) => toast.error(m)}
+          onCancel={() => onOpenChange(false)}
+          isSubmitting={isLoading}
+          finishLabel="حفظ المخزون"
+        />
       </DialogContent>
     </Dialog>
   )

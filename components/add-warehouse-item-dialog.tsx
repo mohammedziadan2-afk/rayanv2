@@ -13,6 +13,7 @@ import { createClient } from "@/lib/supabase/client"
 import { Link2, Plus, Trash2 } from "lucide-react"
 import { SelectTrackingNumberDialog } from "./select-tracking-number-dialog"
 import { Card } from "@/components/ui/card"
+import { WizardSteps } from "@/components/wizard-steps"
 
 interface AddWarehouseItemDialogProps {
   open: boolean
@@ -142,12 +143,17 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto glass-effect">
+        <DialogContent className="sm:max-w-[700px] max-h-[92vh] glass-effect">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold">إضافة مخزن جديد</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-4 pb-4 border-b">
+          <WizardSteps
+            steps={[
+              {
+                title: "معلومات المخزن",
+                validate: () => (!formData.shipment_name.trim() || !formData.sender_name.trim() ? "يرجى إدخال اسم الشحنة واسم المرسل" : null),
+                content: (
+            <div className="space-y-4">
               <h3 className="font-semibold text-sm text-muted-foreground">معلومات المخزن الأساسية</h3>
 
               <div className="space-y-2">
@@ -184,7 +190,6 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
                   value={formData.shipment_name}
                   onChange={(e) => setFormData({ ...formData, shipment_name: e.target.value })}
                   placeholder="أدخل اسم الشحنة"
-                  required
                 />
               </div>
 
@@ -195,11 +200,15 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
                   value={formData.sender_name}
                   onChange={(e) => setFormData({ ...formData, sender_name: e.target.value })}
                   placeholder="أدخل اسم المرسل"
-                  required
                 />
               </div>
             </div>
 
+                ),
+              },
+              {
+                title: "البنود والحفظ",
+                content: (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-sm text-muted-foreground">البنود</h3>
@@ -215,7 +224,7 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
                 </Button>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-3 max-h-[44vh] overflow-y-auto pe-1">
                 {lineItems.map((item, index) => (
                   <Card key={item.id} className="p-4 space-y-3 relative">
                     <div className="flex items-center justify-between mb-2">
@@ -247,8 +256,7 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
                       <Select
                         value={item.shipment_type}
                         onValueChange={(value) => updateLineItem(item.id, "shipment_type", value)}
-                        required
-                      >
+                            >
                         <SelectTrigger>
                           <SelectValue placeholder="اختر نوع الشحنة" />
                         </SelectTrigger>
@@ -273,8 +281,7 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
                           value={item.warehouse_quantity}
                           onChange={(e) => updateLineItem(item.id, "warehouse_quantity", e.target.value)}
                           placeholder="0"
-                          required
-                        />
+                                />
                       </div>
 
                       <div className="space-y-2">
@@ -294,15 +301,15 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4">
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={isLoading}>
-                إلغاء
-              </Button>
-              <Button type="submit" disabled={isLoading} className="gradient-primary">
-                {isLoading ? "جاري الحفظ..." : "حفظ مخزن"}
-              </Button>
-            </div>
-          </form>
+                ),
+              },
+            ]}
+            onFinish={handleSubmit}
+            onError={(m) => toast.error(m)}
+            onCancel={() => onOpenChange(false)}
+            isSubmitting={isLoading}
+            finishLabel="حفظ مخزن"
+          />
         </DialogContent>
       </Dialog>
 

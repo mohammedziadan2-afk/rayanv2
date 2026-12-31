@@ -64,3 +64,12 @@
   html .rn .nav .btn { border-radius: 14px; }
   html .rn .wa { box-shadow: none; }
 }
+
+/* أداء: لا تمويه خلفية (backdrop-filter) أثناء فتح نافذة حوار — كان يبطّئ الكتابة والتنقل بين الحقول */
+body:has([role="dialog"][data-state="open"]) *:not([role="dialog"]):not([role="dialog"] *) {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+[data-slot="dialog-content"], [data-slot="sheet-content"] {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+[data-slot="dialog-content"].glass-effect { background: #fffdf8 !important; }

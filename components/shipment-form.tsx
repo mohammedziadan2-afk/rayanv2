@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils"
 import { ShipmentInvoice } from "./shipment-invoice"
 import { createShipment } from "@/app/actions/shipments"
 import { CSRFInput } from "@/components/csrf-input"
+import { WizardSteps, type WizardStep } from "@/components/wizard-steps"
 
 export interface Shipment {
   id: string
@@ -265,6 +266,9 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
     }
   }
 
+  const setSenderCountry = (val: string) => setFormData((prev) => ({ ...prev, senderCountry: val }))
+  const setReceiverCountry = (val: string) => setFormData((prev) => ({ ...prev, receiverCountry: val }))
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({
       ...prev,
@@ -293,302 +297,137 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
     }))
   }
 
-  return (
-    <>
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <CSRFInput />
+  const remaining = ((Number.parseFloat(formData.totalAmount) || 0) - (Number.parseFloat(formData.deposit) || 0)).toFixed(2)
 
-        <div className="space-y-4 p-4 rounded-lg bg-secondary/50">
-          <div className="flex items-center gap-2 mb-3">
-            <User className="w-4 h-4 text-primary" />
-            <h3 className="font-semibold text-foreground">معلومات المرسل</h3>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="senderName">الاسم *</Label>
-            <Input
-              id="senderName"
-              name="senderName"
-              value={formData.senderName}
-              onChange={handleChange}
-              placeholder="أدخل اسم المرسل"
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="senderIdNumber">رقم الهوية أو جواز السفر</Label>
-            <div className="relative">
-              <FileText className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="senderIdNumber"
-                name="senderIdNumber"
-                value={formData.senderIdNumber}
-                onChange={handleChange}
-                placeholder="أدخل رقم الهوية أو جواز السفر"
-                className="pr-10"
-              />
+  const steps: WizardStep[] = [
+    {
+      title: "المرسل والمستقبل",
+      validate: () => (!formData.senderName.trim() || !formData.receiverName.trim() ? "يرجى إدخال اسم المرسل والمستقبل" : null),
+      content: (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-3 p-3 rounded-lg bg-[#f6efdc]/70">
+            <div className="flex items-center gap-2">
+              <User className="w-4 h-4 text-primary" />
+              <h3 className="font-semibold text-foreground">معلومات المرسل</h3>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="senderName">الاسم *</Label>
+              <Input id="senderName" name="senderName" value={formData.senderName} onChange={handleChange} placeholder="أدخل اسم المرسل" autoFocus />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="senderIdNumber">رقم الهوية أو جواز السفر</Label>
+              <Input id="senderIdNumber" name="senderIdNumber" value={formData.senderIdNumber} onChange={handleChange} placeholder="اختياري" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="senderPhone">رقم الهاتف</Label>
+              <Input id="senderPhone" name="senderPhone" value={formData.senderPhone} onChange={handleChange} placeholder="05xxxxxxxx" dir="ltr" inputMode="tel" style={{ textAlign: "right" }} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>الدولة</Label>
+              <CountrySelect value={formData.senderCountry} onChange={setSenderCountry} placeholder="اختر دولة المرسل" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="senderAddress">العنوان</Label>
+              <Textarea id="senderAddress" name="senderAddress" value={formData.senderAddress} onChange={handleChange} placeholder="أدخل عنوان المرسل" className="min-h-[56px]" rows={2} />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="senderPhone">رقم الهاتف</Label>
-            <div className="relative">
-              <Phone className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="senderPhone"
-                name="senderPhone"
-                value={formData.senderPhone}
-                onChange={handleChange}
-                placeholder="05xxxxxxxx"
-                className="pr-10"
-                dir="ltr"
-                inputMode="tel"
-                style={{ textAlign: "right" }}
-              />
+          <div className="space-y-3 p-3 rounded-lg bg-[#eef3f8]">
+            <div className="flex items-center gap-2">
+              <User className="w-4 h-4 text-accent" />
+              <h3 className="font-semibold text-foreground">معلومات المستقبل</h3>
             </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>الدولة</Label>
-            <CountrySelect
-              value={formData.senderCountry}
-              onChange={(val) => setFormData((prev) => ({ ...prev, senderCountry: val }))}
-              placeholder="اختر دولة المرسل"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="senderAddress">العنوان</Label>
-            <div className="relative">
-              <MapPin className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
-              <Textarea
-                id="senderAddress"
-                name="senderAddress"
-                value={formData.senderAddress}
-                onChange={handleChange}
-                placeholder="أدخل عنوان المرسل"
-                className="pr-10 min-h-[80px]"
-              />
+            <div className="space-y-1.5">
+              <Label htmlFor="receiverName">الاسم *</Label>
+              <Input id="receiverName" name="receiverName" value={formData.receiverName} onChange={handleChange} placeholder="أدخل اسم المستقبل" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="receiverPhone">رقم الهاتف</Label>
+              <Input id="receiverPhone" name="receiverPhone" value={formData.receiverPhone} onChange={handleChange} placeholder="05xxxxxxxx" dir="ltr" inputMode="tel" style={{ textAlign: "right" }} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>الدولة</Label>
+              <CountrySelect value={formData.receiverCountry} onChange={setReceiverCountry} placeholder="اختر دولة المستقبل" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="receiverAddress">العنوان</Label>
+              <Textarea id="receiverAddress" name="receiverAddress" value={formData.receiverAddress} onChange={handleChange} placeholder="أدخل عنوان المستقبل" className="min-h-[56px]" rows={2} />
             </div>
           </div>
         </div>
-
-        <div className="space-y-4 p-4 rounded-lg bg-accent/10">
-          <div className="flex items-center gap-2 mb-3">
-            <User className="w-4 h-4 text-accent" />
-            <h3 className="font-semibold text-foreground">معلومات المستقبل</h3>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="receiverName">الاسم *</Label>
-            <Input
-              id="receiverName"
-              name="receiverName"
-              value={formData.receiverName}
-              onChange={handleChange}
-              placeholder="أدخل اسم المستقبل"
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="receiverPhone">رقم الهاتف</Label>
-            <div className="relative">
-              <Phone className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="receiverPhone"
-                name="receiverPhone"
-                value={formData.receiverPhone}
-                onChange={handleChange}
-                placeholder="05xxxxxxxx"
-                className="pr-10"
-                dir="ltr"
-                inputMode="tel"
-                style={{ textAlign: "right" }}
-              />
+      ),
+    },
+    {
+      title: "تفاصيل الشحنة والمبالغ",
+      validate: () => {
+        if (!formData.weight || Number.parseFloat(formData.weight) <= 0) return "يرجى إدخال وزن صحيح للشحنة"
+        if (!formData.totalAmount || Number.parseFloat(formData.totalAmount) < 0) return "يرجى إدخال المبلغ الكلي للشحنة"
+        return null
+      },
+      content: (
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="description">وصف الشحنة</Label>
+              <Textarea id="description" name="description" value={formData.description} onChange={handleChange} placeholder="أدخل وصف محتويات الشحنة" className="min-h-[84px]" autoFocus />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="notes">ملاحظات</Label>
+              <Textarea id="notes" name="notes" value={formData.notes} onChange={handleChange} placeholder="أي ملاحظات إضافية" className="min-h-[84px]" />
             </div>
           </div>
-
-          <div className="space-y-2">
-            <Label>الدولة</Label>
-            <CountrySelect
-              value={formData.receiverCountry}
-              onChange={(val) => setFormData((prev) => ({ ...prev, receiverCountry: val }))}
-              placeholder="اختر دولة المستقبل"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="receiverAddress">العنوان</Label>
-            <div className="relative">
-              <MapPin className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
-              <Textarea
-                id="receiverAddress"
-                name="receiverAddress"
-                value={formData.receiverAddress}
-                onChange={handleChange}
-                placeholder="أدخل عنوان المستقبل"
-                className="pr-10 min-h-[80px]"
-              />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="weight">الوزن (كجم) *</Label>
+              <Input id="weight" name="weight" type="number" step="0.01" min="0" inputMode="decimal" value={formData.weight} onChange={handleChange} placeholder="0.00" dir="ltr" style={{ textAlign: "right" }} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="totalAmount">المبلغ الكلي (د.أ) *</Label>
+              <Input id="totalAmount" name="totalAmount" type="number" step="0.01" min="0" inputMode="decimal" value={formData.totalAmount} onChange={handleChange} placeholder="0.00" dir="ltr" style={{ textAlign: "right" }} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="deposit">الدفعة (د.أ)</Label>
+              <Input id="deposit" name="deposit" type="number" step="0.01" min="0" inputMode="decimal" value={formData.deposit} onChange={handleChange} placeholder="0.00" dir="ltr" style={{ textAlign: "right" }} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>الباقي (د.أ)</Label>
+              <Input value={remaining} readOnly tabIndex={-1} className="bg-green-50 border-green-200 font-semibold text-green-700" dir="ltr" style={{ textAlign: "right" }} />
             </div>
           </div>
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="description">وصف الشحنة</Label>
-          <div className="relative">
-            <FileText className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
-            <Textarea
-              id="description"
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-              placeholder="أدخل وصف محتويات الشحنة"
-              className="pr-10 min-h-[100px]"
-            />
+      ),
+    },
+    {
+      title: "الدفع والحالة والحفظ",
+      validate: () => (!receivedDate ? "يرجى اختيار تاريخ الاستلام" : null),
+      content: (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label>حالة الدفع *</Label>
+            <Select value={formData.paymentStatus} onValueChange={handlePaymentStatusChange}>
+              <SelectTrigger><SelectValue placeholder="اختر حالة الدفع" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="paid">مدفوع</SelectItem>
+                <SelectItem value="unpaid">غير مدفوع</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="notes">ملاحظات</Label>
-          <div className="relative">
-            <FileText className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
-            <Textarea
-              id="notes"
-              name="notes"
-              value={formData.notes}
-              onChange={handleChange}
-              placeholder="أدخل أي ملاحظات إضافية"
-              className="pr-10 min-h-[100px]"
-            />
+          <div className="space-y-1.5">
+            <Label>طريقة التحصيل *</Label>
+            <Select value={formData.collectionMethod} onValueChange={handleCollectionMethodChange}>
+              <SelectTrigger><SelectValue placeholder="اختر طريقة التحصيل" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="driver">يحصلها السائق</SelectItem>
+                <SelectItem value="office">حصلت في المكتب</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          <div className="space-y-2">
-            <Label htmlFor="weight">الوزن (كجم) *</Label>
-            <div className="relative">
-              <Weight className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="weight"
-                name="weight"
-                type="number"
-                step="0.01"
-                min="0"
-                inputMode="decimal"
-                value={formData.weight}
-                onChange={handleChange}
-                placeholder="0.00"
-                className="pr-10"
-                required
-                dir="ltr"
-                style={{ textAlign: "right" }}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="totalAmount">المبلغ الكلي للشحنة (د.أ) *</Label>
-            <div className="relative">
-              <DollarSign className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="totalAmount"
-                name="totalAmount"
-                type="number"
-                step="0.01"
-                min="0"
-                inputMode="decimal"
-                value={formData.totalAmount}
-                onChange={handleChange}
-                placeholder="0.00"
-                className="pr-10"
-                required
-                dir="ltr"
-                style={{ textAlign: "right" }}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="deposit">الدفعة (د.أ)</Label>
-            <div className="relative">
-              <Banknote className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                id="deposit"
-                name="deposit"
-                type="number"
-                step="0.01"
-                min="0"
-                inputMode="decimal"
-                value={formData.deposit}
-                onChange={handleChange}
-                placeholder="0.00"
-                className="pr-10"
-                dir="ltr"
-                style={{ textAlign: "right" }}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label>باقي قيمة الشحن (د.أ)</Label>
-            <div className="relative">
-              <DollarSign className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-green-600" />
-              <Input
-                value={((Number.parseFloat(formData.totalAmount) || 0) - (Number.parseFloat(formData.deposit) || 0)).toFixed(2)}
-                readOnly
-                className="pr-10 bg-green-50 border-green-200 font-semibold text-green-700"
-                dir="ltr"
-                style={{ textAlign: "right" }}
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="paymentStatus">حالة الدفع *</Label>
-            <div className="relative">
-              <CreditCard className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10 pointer-events-none" />
-              <Select value={formData.paymentStatus} onValueChange={handlePaymentStatusChange}>
-                <SelectTrigger className="pr-10">
-                  <SelectValue placeholder="اختر حالة الدفع" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="paid">مدفوع</SelectItem>
-                  <SelectItem value="unpaid">غير مدفوع</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="collectionMethod">طريقة التحصيل *</Label>
-            <div className="relative">
-              <Banknote className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10 pointer-events-none" />
-              <Select value={formData.collectionMethod} onValueChange={handleCollectionMethodChange}>
-                <SelectTrigger className="pr-10">
-                  <SelectValue placeholder="اختر طريقة التحصيل" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="driver">يحصلها السائق</SelectItem>
-                  <SelectItem value="office">حصلت في المكتب</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label>تاريخ الاستلام *</Label>
             <Popover>
               <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    "w-full justify-start text-right font-normal pr-10",
-                    !receivedDate && "text-muted-foreground",
-                  )}
-                >
-                  <CalendarIcon className="absolute right-3 w-4 h-4" />
+                <Button type="button" variant="outline" className={cn("w-full justify-start gap-2 text-right font-normal", !receivedDate && "text-muted-foreground")}>
+                  <CalendarIcon className="w-4 h-4" />
                   {receivedDate ? receivedDate.toLocaleDateString("en-GB") : <span>اختر التاريخ</span>}
                 </Button>
               </PopoverTrigger>
@@ -597,34 +436,41 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
               </PopoverContent>
             </Popover>
           </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="status">حالة الشحنة *</Label>
-            <div className="relative">
-              <TrendingUp className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10 pointer-events-none" />
-              <Select value={formData.status} onValueChange={handleSelectChange}>
-                <SelectTrigger className="pr-10">
-                  <SelectValue placeholder="اختر الحالة" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="pending">قيد الانتظار</SelectItem>
-                  <SelectItem value="processing">قيد المعالجة</SelectItem>
-                  <SelectItem value="in-transit">في الطريق</SelectItem>
-                  <SelectItem value="out-for-delivery">خارج للتوصيل</SelectItem>
-                  <SelectItem value="delivered">تم التوصيل</SelectItem>
-                  <SelectItem value="cancelled">ملغي</SelectItem>
-                  <SelectItem value="returned">مرتجع</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+          <div className="space-y-1.5">
+            <Label>حالة الشحنة *</Label>
+            <Select value={formData.status} onValueChange={handleSelectChange}>
+              <SelectTrigger><SelectValue placeholder="اختر الحالة" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="pending">قيد الانتظار</SelectItem>
+                <SelectItem value="processing">قيد المعالجة</SelectItem>
+                <SelectItem value="in-transit">في الطريق</SelectItem>
+                <SelectItem value="out-for-delivery">خارج للتوصيل</SelectItem>
+                <SelectItem value="delivered">تم التوصيل</SelectItem>
+                <SelectItem value="cancelled">ملغي</SelectItem>
+                <SelectItem value="returned">مرتجع</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="sm:col-span-2 rounded-lg bg-[#f6efdc]/70 p-3 text-sm space-y-1">
+            <div><span className="text-muted-foreground">من:</span> <b>{formData.senderName || "—"}</b> <span className="text-muted-foreground">إلى:</span> <b>{formData.receiverName || "—"}</b></div>
+            <div><span className="text-muted-foreground">الوزن:</span> <b>{formData.weight || "0"} كجم</b> · <span className="text-muted-foreground">الكلي:</span> <b>{formData.totalAmount || "0"} د.أ</b> · <span className="text-muted-foreground">الباقي:</span> <b>{remaining} د.أ</b></div>
           </div>
         </div>
+      ),
+    },
+  ]
 
-        <Button type="submit" className="w-full gradient-accent" size="lg" disabled={isSubmitting}>
-          <PackagePlus className="w-5 h-5 ml-2" />
-          {isSubmitting ? "جاري الحفظ..." : "إضافة الشحنة"}
-        </Button>
-      </form>
+  return (
+    <>
+      <WizardSteps
+        steps={steps}
+        onFinish={handleSubmit}
+        onError={(description) => toast({ title: "خطأ", description, variant: "destructive" })}
+        isSubmitting={isSubmitting}
+        finishLabel="إضافة الشحنة"
+      >
+        <CSRFInput />
+      </WizardSteps>
 
       {savedShipment && <ShipmentInvoice shipment={savedShipment} open={showInvoice} onOpenChange={setShowInvoice} />}
     </>
