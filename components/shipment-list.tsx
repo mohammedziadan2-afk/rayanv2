@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ShipmentForm } from "@/components/shipment-form"
 import { WizardSteps } from "@/components/wizard-steps"
 import { Button } from "@/components/ui/button"
-import { Package, Eye, Trash2, Search, ChevronDown, ChevronUp, Edit, FileText, Banknote, Globe, Tag, Loader2, AlertTriangle, Truck } from "lucide-react"
+import { Package, Eye, Trash2, Search, ChevronDown, ChevronUp, Edit, FileText, Banknote, Globe, Tag, Loader2, AlertTriangle, Truck, Copy } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
 import {
@@ -97,6 +98,7 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
   const [expandedShipments, setExpandedShipments] = useState<Set<string>>(new Set())
   const [editingShipment, setEditingShipment] = useState<ShipmentItem | null>(null)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+  const [duplicateOf, setDuplicateOf] = useState<ShipmentItem | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const { toast } = useToast()
@@ -545,6 +547,15 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
                               >
                                 <Edit className="w-3.5 h-3.5" />
                               </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                title="تكرار الشحنة"
+                                className="h-8 w-8 p-0"
+                                onClick={() => setDuplicateOf(shipment)}
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </Button>
                             </div>
                           </div>
 
@@ -625,6 +636,15 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
                                   <Edit className="w-3.5 h-3.5 ml-1" />
                                   تعديل
                                 </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => setDuplicateOf(shipment)}
+                                  className="text-xs"
+                                >
+                                  <Copy className="w-3.5 h-3.5 ml-1" />
+                                  تكرار
+                                </Button>
                                 <AlertDialog>
                                   <AlertDialogTrigger asChild>
                                     <Button size="sm" variant="destructive" className="text-xs">
@@ -666,6 +686,24 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
           </CardContent>
         )}
       </Card>
+
+      <Dialog open={!!duplicateOf} onOpenChange={(o) => !o && setDuplicateOf(null)}>
+        <DialogContent className="max-w-[95vw] sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle className="text-base sm:text-lg">تكرار الشحنة</DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm">
+              البيانات منسوخة من الشحنة السابقة، عدّل ما تريد ثم احفظ لتُضاف كشحنة جديدة برقم تتبع جديد
+            </DialogDescription>
+          </DialogHeader>
+          {duplicateOf && (
+            <ShipmentForm
+              key={duplicateOf.id}
+              initialData={duplicateOf}
+              onSuccess={() => setDuplicateOf(null)}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-[95vw] sm:max-w-3xl max-h-[90vh] overflow-y-auto">

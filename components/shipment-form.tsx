@@ -67,32 +67,54 @@ function generateTrackingNumber(): string {
   return `${prefix}${timestamp}${random}`
 }
 
-interface ShipmentFormProps {
-  onSuccess?: () => void
+export interface ShipmentFormInitial {
+  senderName?: string
+  senderIdNumber?: string
+  senderPhone?: string
+  senderAddress?: string
+  senderCountry?: string
+  receiverName?: string
+  receiverPhone?: string
+  receiverAddress?: string
+  receiverCountry?: string
+  description?: string
+  totalAmount?: number | string
+  deposit?: number | string
+  weight?: number | string
+  paymentStatus?: string
+  collectionMethod?: string
+  notes?: string
 }
 
-export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
+interface ShipmentFormProps {
+  onSuccess?: () => void
+  /** بيانات مُعبّأة مسبقاً (لتكرار شحنة موجودة) */
+  initialData?: ShipmentFormInitial
+}
+
+export function ShipmentForm({ onSuccess, initialData }: ShipmentFormProps) {
   const { toast } = useToast()
+  const d = initialData
   const [formData, setFormData] = useState({
-    senderName: "",
-    senderIdNumber: "",
-    senderPhone: "",
-    senderAddress: "",
-    senderCountry: "",
-    receiverName: "",
-    receiverPhone: "",
-    receiverAddress: "",
-    receiverCountry: "",
-    description: "",
-    totalAmount: "",
-    deposit: "0",
+    senderName: d?.senderName ?? "",
+    senderIdNumber: d?.senderIdNumber ?? "",
+    senderPhone: d?.senderPhone ?? "",
+    senderAddress: d?.senderAddress ?? "",
+    senderCountry: d?.senderCountry ?? "",
+    receiverName: d?.receiverName ?? "",
+    receiverPhone: d?.receiverPhone ?? "",
+    receiverAddress: d?.receiverAddress ?? "",
+    receiverCountry: d?.receiverCountry ?? "",
+    description: d?.description ?? "",
+    totalAmount: d?.totalAmount != null ? String(d.totalAmount) : "",
+    deposit: d?.deposit != null ? String(d.deposit) : "0",
     amount: "",
-    weight: "",
+    weight: d?.weight != null ? String(d.weight) : "",
     receivedDate: "",
     status: "pending",
-    paymentStatus: "unpaid",
-    collectionMethod: "driver",
-    notes: "",
+    paymentStatus: d?.paymentStatus ?? "unpaid",
+    collectionMethod: d?.collectionMethod ?? "driver",
+    notes: d?.notes ?? "",
   })
 
   const [receivedDate, setReceivedDate] = useState<Date | undefined>(new Date())
