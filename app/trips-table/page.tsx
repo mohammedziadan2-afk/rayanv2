@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { WizardSteps } from "@/components/wizard-steps"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Eye, Printer, Pencil, Trash2, Package, Calculator, Tag, FileText, DollarSign } from "lucide-react"
 import Link from "next/link"
@@ -994,11 +995,16 @@ export default function TripsTablePage() {
       </Dialog>
 
       <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl">
           <DialogHeader>
             <DialogTitle>تعديل الرحلة</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <WizardSteps
+            steps={[
+              {
+                title: "الرحلة والشحنات",
+                content: (
+                  <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>رقم الرحلة</Label>
@@ -1080,6 +1086,12 @@ export default function TripsTablePage() {
               <p className="text-sm text-muted-foreground mt-2">عدد الشحنات المختارة: {selectedShipmentIds.length}</p>
             </div>
 
+                  </div>
+                ),
+              },
+              {
+                title: "التكاليف",
+                content: (
             <div>
               <h3 className="font-semibold mb-2">التكاليف</h3>
               <div className="grid grid-cols-2 gap-4">
@@ -1142,6 +1154,11 @@ export default function TripsTablePage() {
               </div>
             </div>
 
+                ),
+              },
+              {
+                title: "الإيرادات والحفظ",
+                content: (
             <div>
               <h3 className="font-semibold mb-2">الإيرادات</h3>
               <div className="grid grid-cols-2 gap-4">
@@ -1164,13 +1181,13 @@ export default function TripsTablePage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
-                إلغاء
-              </Button>
-              <Button onClick={handleSaveEdit}>حفظ التعديلات</Button>
-            </div>
-          </div>
+                ),
+              },
+            ]}
+            onFinish={() => handleSaveEdit()}
+            onCancel={() => setEditDialogOpen(false)}
+            finishLabel="حفظ التعديلات"
+          />
         </DialogContent>
       </Dialog>
 

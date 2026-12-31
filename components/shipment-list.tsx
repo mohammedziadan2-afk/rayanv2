@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { WizardSteps } from "@/components/wizard-steps"
 import { Button } from "@/components/ui/button"
 import { Package, Eye, Trash2, Search, ChevronDown, ChevronUp, Edit, FileText, Banknote, Globe, Tag, Loader2, AlertTriangle, Truck } from "lucide-react"
 import { Input } from "@/components/ui/input"
@@ -674,7 +675,7 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
           </DialogHeader>
 
           {editingShipment && (
-            <div className="space-y-3 sm:space-y-4">
+            <div className="space-y-3 sm:space-y-4 min-w-0">
               {/* Warning if shipment is in active driver session */}
               {editingShipment.isInDriverSession && (
                 <div className="flex items-start gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg">
@@ -687,6 +688,13 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
                   </div>
                 </div>
               )}
+              <WizardSteps
+                steps={[
+                  {
+                    title: "المرسل والمستقبل",
+                    only: "desktop",
+                    content: (
+                      <div className="grid gap-3 sm:grid-cols-2 items-start">
               <div className="space-y-2 sm:space-y-3 p-3 sm:p-4 rounded-lg bg-secondary/50">
                 <h3 className="font-semibold text-xs sm:text-sm">معلومات المرسل</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
@@ -767,6 +775,96 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
                 </div>
               </div>
 
+                      </div>
+                    ),
+                  },
+                  { title: "المرسل", only: "mobile", content: (
+              <div className="space-y-2 sm:space-y-3 p-3 sm:p-4 rounded-lg bg-secondary/50">
+                <h3 className="font-semibold text-xs sm:text-sm">معلومات المرسل</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">الاسم</Label>
+                    <Input
+                      value={editingShipment.senderName}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, senderName: e.target.value })}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">رقم الهاتف</Label>
+                    <Input
+                      value={editingShipment.senderPhone}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, senderPhone: e.target.value })}
+                      className="text-sm"
+                      inputMode="tel"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">الدولة</Label>
+                    <CountrySelect
+                      value={editingShipment.senderCountry}
+                      onChange={(val) => setEditingShipment({ ...editingShipment, senderCountry: val })}
+                      placeholder="اختر دولة المرسل"
+                      size="sm"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2 sm:col-span-2">
+                    <Label className="text-xs sm:text-sm">العنوان</Label>
+                    <Textarea
+                      value={editingShipment.senderAddress || ""}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, senderAddress: e.target.value })}
+                      className="text-sm min-h-[60px]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+                  ) },
+                  { title: "المستقبل", only: "mobile", content: (
+              <div className="space-y-2 sm:space-y-3 p-3 sm:p-4 rounded-lg bg-accent/10">
+                <h3 className="font-semibold text-xs sm:text-sm">معلومات المستقبل</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">الاسم</Label>
+                    <Input
+                      value={editingShipment.receiverName}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, receiverName: e.target.value })}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">رقم الهاتف</Label>
+                    <Input
+                      value={editingShipment.receiverPhone}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, receiverPhone: e.target.value })}
+                      className="text-sm"
+                      inputMode="tel"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label className="text-xs sm:text-sm">الدولة</Label>
+                    <CountrySelect
+                      value={editingShipment.receiverCountry}
+                      onChange={(val) => setEditingShipment({ ...editingShipment, receiverCountry: val })}
+                      placeholder="اختر دولة المستقبل"
+                      size="sm"
+                    />
+                  </div>
+                  <div className="space-y-1.5 sm:space-y-2 sm:col-span-2">
+                    <Label className="text-xs sm:text-sm">العنوان</Label>
+                    <Textarea
+                      value={editingShipment.receiverAddress || ""}
+                      onChange={(e) => setEditingShipment({ ...editingShipment, receiverAddress: e.target.value })}
+                      className="text-sm min-h-[60px]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+                  ) },
+                  {
+                    title: "التفاصيل والمبالغ",
+                    content: (
               <div className="space-y-2 sm:space-y-3">
                 <div className="space-y-1.5 sm:space-y-2">
                   <Label className="text-xs sm:text-sm">وصف الشحنة</Label>
@@ -920,32 +1018,14 @@ export function ShipmentList({ initialShipments }: ShipmentListProps) {
                 </div>
               </div>
 
-              <div className="flex gap-2 justify-end pt-2 sm:pt-4">
-                <Button
-                  variant="outline"
-                  onClick={() => setIsEditDialogOpen(false)}
-                  size="sm"
-                  className="text-xs sm:text-sm"
-                  disabled={isSaving}
-                >
-                  إلغاء
-                </Button>
-                <Button 
-                  onClick={handleEditSubmit} 
-                  size="sm" 
-                  className="text-xs sm:text-sm min-w-[120px]"
-                  disabled={isSaving}
-                >
-                  {isSaving ? (
-                    <>
-                      <Loader2 className="w-4 h-4 ml-2 animate-spin" />
-                      جاري الحفظ...
-                    </>
-                  ) : (
-                    "حفظ التغييرات"
-                  )}
-                </Button>
-              </div>
+                    ),
+                  },
+                ]}
+                onFinish={() => handleEditSubmit()}
+                onCancel={() => setIsEditDialogOpen(false)}
+                isSubmitting={isSaving}
+                finishLabel="حفظ التغييرات"
+              />
             </div>
           )}
         </DialogContent>

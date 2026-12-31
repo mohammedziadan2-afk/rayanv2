@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { WizardSteps } from "@/components/wizard-steps"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -236,7 +237,11 @@ export function DriversPageClient() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-4 py-4">
+          <WizardSteps
+            steps={[
+              {
+                title: "بيانات السائق",
+                content: <div className="grid gap-4 py-1">
             <div className="grid gap-2">
               <Label htmlFor="name">
                 <User className="w-4 h-4 inline ml-2" />
@@ -278,6 +283,11 @@ export function DriversPageClient() {
               </div>
             </div>
 
+</div>,
+              },
+              {
+                title: "المركبة والحالة",
+                content: <div className="grid gap-4 py-1">
             <div className="grid grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="vehicle_number">
@@ -329,17 +339,13 @@ export function DriversPageClient() {
                 rows={3}
               />
             </div>
-          </div>
-
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
-              إلغاء
-            </Button>
-            <Button onClick={handleSubmit} disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin ml-2" /> : null}
-              {editingDriver ? "تحديث" : "إضافة"}
-            </Button>
-          </DialogFooter>
+          </div>,
+              },
+            ]}
+            onFinish={() => handleSubmit()}
+            onCancel={() => setIsDialogOpen(false)}
+            finishLabel={editingDriver ? "تحديث" : "إضافة"}
+          />
         </DialogContent>
       </Dialog>
     </div>
