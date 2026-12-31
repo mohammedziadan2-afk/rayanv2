@@ -42,7 +42,7 @@ export function AddShipmentButton({ variant = "default" }: AddShipmentButtonProp
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-[95vw] sm:max-w-3xl max-h-[92vh]">
+      <DialogContent className="max-w-[95vw] sm:max-w-3xl max-h-[94dvh] p-4 sm:p-6 overflow-hidden [&>*]:min-w-0">
         <DialogHeader>
           <DialogTitle className="text-lg sm:text-xl">إضافة شحنة جديدة</DialogTitle>
           <DialogDescription className="text-xs sm:text-sm">أدخل تفاصيل الشحنة والمرسل والمستقبل</DialogDescription>

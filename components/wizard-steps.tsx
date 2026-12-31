@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -11,6 +11,20 @@ export interface WizardStep {
   content: React.ReactNode
   /** يرجع نص الخطأ إن كانت الخطوة غير مكتملة، أو null */
   validate?: () => string | null
+  /** إظهار الخطوة على الهاتف فقط أو على الشاشات الكبيرة فقط */
+  only?: "mobile" | "desktop"
+}
+
+function useIsMobile() {
+  const [m, setM] = useState(false)
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 639px)")
+    const f = () => setM(q.matches)
+    f()
+    q.addEventListener("change", f)
+    return () => q.removeEventListener("change", f)
+  }, [])
+  return m
 }
 
 interface WizardStepsProps {
@@ -30,7 +44,7 @@ interface WizardStepsProps {
  * Enter ينقل للخطوة التالية، وفي الأخيرة يحفظ. تُرسم الخطوة الحالية فقط فيبقى الإدخال سريعاً.
  */
 export function WizardSteps({
-  steps,
+  steps: allSteps,
   onFinish,
   onError,
   onCancel,
@@ -39,7 +53,10 @@ export function WizardSteps({
   isSubmitting,
   children,
 }: WizardStepsProps) {
-  const [index, setIndex] = useState(0)
+  const isMobile = useIsMobile()
+  const steps = allSteps.filter((s) => !s.only || (s.only === "mobile") === isMobile)
+  const [rawIndex, setIndex] = useState(0)
+  const index = Math.min(rawIndex, steps.length - 1)
   const last = index === steps.length - 1
   const current = steps[index]
 
@@ -61,12 +78,12 @@ export function WizardSteps({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form onSubmit={handleSubmit} className="flex min-w-0 w-full flex-col gap-3 sm:gap-4" noValidate>
       {children}
 
       <ol className="flex items-center gap-2" aria-label="خطوات الإدخال">
         {steps.map((s, i) => (
-          <li key={s.title} className="flex flex-1 items-center gap-2 min-w-0">
+          <li key={s.title} className={cn("flex items-center gap-2 min-w-0", i === index ? "flex-[2]" : "flex-1")}>
             <span
               className={cn(
                 "grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors",
@@ -77,7 +94,7 @@ export function WizardSteps({
             >
               {i < index ? <Check className="h-3.5 w-3.5" /> : i + 1}
             </span>
-            <span className={cn("truncate text-xs sm:text-sm", i === index ? "font-bold" : "text-muted-foreground")}>
+            <span className={cn("truncate text-xs sm:text-sm", i === index ? "font-bold" : "hidden text-muted-foreground sm:inline")}>
               {s.title}
             </span>
             {i < steps.length - 1 && <span className="h-px flex-1 bg-border" />}
@@ -85,7 +102,7 @@ export function WizardSteps({
         ))}
       </ol>
 
-      <div key={index} className="min-h-[260px] max-h-[58vh] overflow-y-auto px-0.5 animate-in fade-in-0 duration-150">
+      <div key={index} className="min-h-[200px] sm:min-h-[260px] max-h-[56dvh] overflow-x-hidden overflow-y-auto px-0.5 animate-in fade-in-0 duration-150">
         {current.content}
       </div>
 

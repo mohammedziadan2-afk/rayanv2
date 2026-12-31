@@ -129,7 +129,7 @@ export function AddInventoryDialog({ open, onOpenChange, onInventoryAdded }: Add
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[92vh]">
+      <DialogContent className="max-w-3xl max-h-[94dvh] p-4 sm:p-6 overflow-hidden [&>*]:min-w-0">
         <DialogHeader>
           <DialogTitle className="text-2xl">إضافة مخزون جديد</DialogTitle>
         </DialogHeader>

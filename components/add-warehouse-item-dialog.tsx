@@ -143,7 +143,7 @@ export function AddWarehouseItemDialog({ open, onOpenChange, onItemAdded }: AddW
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-[700px] max-h-[92vh] glass-effect">
+        <DialogContent className="sm:max-w-[700px] max-h-[94dvh] p-4 sm:p-6 overflow-hidden [&>*]:min-w-0 glass-effect">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold">إضافة مخزن جديد</DialogTitle>
           </DialogHeader>

@@ -299,13 +299,8 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
 
   const remaining = ((Number.parseFloat(formData.totalAmount) || 0) - (Number.parseFloat(formData.deposit) || 0)).toFixed(2)
 
-  const steps: WizardStep[] = [
-    {
-      title: "المرسل والمستقبل",
-      validate: () => (!formData.senderName.trim() || !formData.receiverName.trim() ? "يرجى إدخال اسم المرسل والمستقبل" : null),
-      content: (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-3 p-3 rounded-lg bg-[#f6efdc]/70">
+  const senderBox = (
+          <div className="space-y-3 p-3 rounded-lg bg-[#f6efdc]/70 min-w-0">
             <div className="flex items-center gap-2">
               <User className="w-4 h-4 text-primary" />
               <h3 className="font-semibold text-foreground">معلومات المرسل</h3>
@@ -331,8 +326,9 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
               <Textarea id="senderAddress" name="senderAddress" value={formData.senderAddress} onChange={handleChange} placeholder="أدخل عنوان المرسل" className="min-h-[56px]" rows={2} />
             </div>
           </div>
-
-          <div className="space-y-3 p-3 rounded-lg bg-[#eef3f8]">
+  )
+  const receiverBox = (
+          <div className="space-y-3 p-3 rounded-lg bg-[#eef3f8] min-w-0">
             <div className="flex items-center gap-2">
               <User className="w-4 h-4 text-accent" />
               <h3 className="font-semibold text-foreground">معلومات المستقبل</h3>
@@ -354,11 +350,34 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
               <Textarea id="receiverAddress" name="receiverAddress" value={formData.receiverAddress} onChange={handleChange} placeholder="أدخل عنوان المستقبل" className="min-h-[56px]" rows={2} />
             </div>
           </div>
+  )
+
+  const steps: WizardStep[] = [
+    {
+      title: "المرسل والمستقبل",
+      only: "desktop",
+      validate: () => (!formData.senderName.trim() || !formData.receiverName.trim() ? "يرجى إدخال اسم المرسل والمستقبل" : null),
+      content: (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {senderBox}
+          {receiverBox}
         </div>
       ),
     },
     {
-      title: "تفاصيل الشحنة والمبالغ",
+      title: "المرسل",
+      only: "mobile",
+      validate: () => (!formData.senderName.trim() ? "يرجى إدخال اسم المرسل" : null),
+      content: senderBox,
+    },
+    {
+      title: "المستقبل",
+      only: "mobile",
+      validate: () => (!formData.receiverName.trim() ? "يرجى إدخال اسم المستقبل" : null),
+      content: receiverBox,
+    },
+    {
+      title: "التفاصيل والمبالغ",
       validate: () => {
         if (!formData.weight || Number.parseFloat(formData.weight) <= 0) return "يرجى إدخال وزن صحيح للشحنة"
         if (!formData.totalAmount || Number.parseFloat(formData.totalAmount) < 0) return "يرجى إدخال المبلغ الكلي للشحنة"
@@ -398,14 +417,14 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
       ),
     },
     {
-      title: "الدفع والحالة والحفظ",
+      title: "الدفع والحفظ",
       validate: () => (!receivedDate ? "يرجى اختيار تاريخ الاستلام" : null),
       content: (
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label>حالة الدفع *</Label>
             <Select value={formData.paymentStatus} onValueChange={handlePaymentStatusChange}>
-              <SelectTrigger><SelectValue placeholder="اختر حالة الدفع" /></SelectTrigger>
+              <SelectTrigger className="w-full"><SelectValue placeholder="اختر حالة الدفع" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="paid">مدفوع</SelectItem>
                 <SelectItem value="unpaid">غير مدفوع</SelectItem>
@@ -415,7 +434,7 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
           <div className="space-y-1.5">
             <Label>طريقة التحصيل *</Label>
             <Select value={formData.collectionMethod} onValueChange={handleCollectionMethodChange}>
-              <SelectTrigger><SelectValue placeholder="اختر طريقة التحصيل" /></SelectTrigger>
+              <SelectTrigger className="w-full"><SelectValue placeholder="اختر طريقة التحصيل" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="driver">يحصلها السائق</SelectItem>
                 <SelectItem value="office">حصلت في المكتب</SelectItem>
@@ -439,7 +458,7 @@ export function ShipmentForm({ onSuccess }: ShipmentFormProps) {
           <div className="space-y-1.5">
             <Label>حالة الشحنة *</Label>
             <Select value={formData.status} onValueChange={handleSelectChange}>
-              <SelectTrigger><SelectValue placeholder="اختر الحالة" /></SelectTrigger>
+              <SelectTrigger className="w-full"><SelectValue placeholder="اختر الحالة" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="pending">قيد الانتظار</SelectItem>
                 <SelectItem value="processing">قيد المعالجة</SelectItem>
