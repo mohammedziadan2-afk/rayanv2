@@ -532,7 +532,7 @@ export default function DriverViewClient({
           </Collapsible>
         )}
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3">
           {tasks.map((task) => {
             const statusBadge = getStatusBadge(task.status)
             const collectionMethod = task.shipments?.collection_method || "driver"
@@ -544,24 +544,24 @@ export default function DriverViewClient({
             return (
               <Card
                 key={task.id}
-                className="cursor-pointer hover:shadow-xl transition-all hover:scale-105 border-2 hover:border-blue-500"
+                className="cursor-pointer hover:shadow-xl transition-all border-2 hover:border-blue-500 gap-0 py-0 !rounded-2xl"
                 onClick={() => handleTaskClick(task)}
               >
-                <CardContent className="p-6 text-center space-y-3">
+                <CardContent className="p-2 sm:p-3 text-center space-y-1">
                   <div
-                    className={`w-16 h-16 mx-auto bg-gradient-to-br ${getStatusColor(task.status)} rounded-2xl flex items-center justify-center shadow-lg`}
+                    className={`w-9 h-9 mx-auto bg-gradient-to-br ${getStatusColor(task.status)} rounded-xl flex items-center justify-center shadow`}
                   >
-                    <Package className="w-8 h-8 text-white" />
+                    <Package className="w-5 h-5 text-white" />
                   </div>
-                  <p className="font-bold text-base leading-tight whitespace-pre-line break-words">{task.shipments?.description || "شحنة بدون وصف"}</p>
-                  <p className="text-xs text-muted-foreground break-words leading-snug">
+                  <p className="font-bold text-[11px] sm:text-sm leading-tight whitespace-pre-line break-words">{task.shipments?.description || "شحنة بدون وصف"}</p>
+                  <p className="text-[10px] sm:text-xs text-muted-foreground break-words leading-tight">
                     {task.shipments?.receiver_address || "لا يوجد عنوان"}
                   </p>
 
                   {!driverCollects ? (
                     <>
-                      <div className="text-lg font-bold text-gray-700 bg-gray-100 px-3 py-2 rounded">0 دينار</div>
-                      <div className="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded font-medium">
+                      <div className="text-xs sm:text-base font-bold text-gray-700 bg-gray-100 px-1 py-1 rounded">0 دينار</div>
+                      <div className="text-[10px] sm:text-xs bg-gray-200 text-gray-700 px-1 py-0.5 rounded font-medium">
                         لا يوجد عليها تحصيل
                       </div>
                     </>
@@ -569,15 +569,15 @@ export default function DriverViewClient({
                     <>
                       {displayAmount > 0 ? (
                         <>
-                          <div className="text-lg font-bold text-purple-900 bg-purple-100 px-3 py-2 rounded">
+                          <div className="text-xs sm:text-base font-bold text-purple-900 bg-purple-100 px-1 py-1 rounded">
                             {displayAmount} دينار
                           </div>
-                          <div className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-medium">
+                          <div className="text-[10px] sm:text-xs bg-green-100 text-green-800 px-1 py-0.5 rounded font-medium">
                             يحصلها السائق
                           </div>
                         </>
                       ) : (
-                        <div className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded font-medium">
+                        <div className="text-[10px] sm:text-xs bg-red-100 text-red-800 px-1 py-0.5 rounded font-medium">
                           لم يتم تحديد المبلغ
                         </div>
                       )}
@@ -585,12 +585,12 @@ export default function DriverViewClient({
                   )}
 
                   {task.delivery_type === "not_included" && task.driver_fee && (
-                    <div className="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded font-medium">
+                    <div className="text-[10px] sm:text-xs bg-orange-100 text-orange-800 px-1 py-0.5 rounded font-medium">
                       غير شامل التوصيل - {task.driver_fee} د.أ
                     </div>
                   )}
 
-                  <Badge variant={statusBadge.variant} className={`text-xs ${statusBadge.className}`}>
+                  <Badge variant={statusBadge.variant} className={`text-[10px] px-1.5 py-0 ${statusBadge.className}`}>
                     {statusBadge.text}
                   </Badge>
                 </CardContent>
